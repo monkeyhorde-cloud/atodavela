@@ -1,4 +1,4 @@
-# A toda vela · Guía interactiva de vela ligera y kitesurf (v2)
+# A toda vela · Guía interactiva de vela ligera y kitesurf (v. 3)
 
 Juego educativo para aprender las maniobras fundamentales de la vela ligera y del kitesurf.
 Cada tema tiene dos pasos: **teoría** (la maniobra explicada y animada, paso a paso) y **práctica** (simulador, ejercicio o cuestionario).
@@ -51,12 +51,11 @@ El progreso (estrellas) se guarda en el navegador de cada jugador.
 
 En vela, el viento sopla siempre desde arriba de la pantalla. En kite, el navegante se ve de espaldas y el viento viene desde atrás de él.
 
-## Publicarlo con GitHub Pages
+## Publicación
 
-1. Crear un repositorio público en GitHub (por ejemplo, `a-toda-vela`).
-2. Subir `index.html` y `README.md` a la rama `main`.
-3. En el repositorio: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, elegir `main` y carpeta `/ (root)`, y guardar.
-4. En uno o dos minutos el juego queda disponible en `https://USUARIO.github.io/a-toda-vela/`.
+El juego está publicado con GitHub Pages en <https://monkeyhorde-cloud.github.io/atodavela/>, desde el repositorio `monkeyhorde-cloud/atodavela`.
+
+Para actualizarlo, reemplazar `index.html` y `README.md` en la rama principal. En uno o dos minutos se ve la versión nueva.
 
 ## Cómo modificarlo
 
@@ -66,6 +65,7 @@ Todo está en `index.html`, dentro de la etiqueta `<script>`:
 - `PR`: reglas, recorridos, boyas y puntaje de cada práctica con simulador.
 - `QUIZ`: situaciones de reglas de paso.
 - `GLOS`: glosario.
+- `VERSION`, `FIRMA`, `AVISO`: número de versión, pie de página y texto del aviso de responsabilidad.
 - `KNOTS`: recorrido y cruces de cada nudo.
 - `PARTS`: partes del barco.
 - `Kite`, `KP`: modelo de vuelo del kite y sus cuatro ejercicios.
@@ -76,3 +76,7 @@ Todo está en `index.html`, dentro de la etiqueta `<script>`:
 Material educativo independiente, inspirado en los contenidos de la *Beginners Guide to Dinghy Sailing* y de la *Beginners Guide to Kiteboarding* (ISAF). Los textos, dibujos y animaciones de este juego son propios; no incluye páginas ni imágenes de los libros, y no conviene subir los PDF al repositorio porque tienen derechos de autor.
 
 No es una publicación oficial ni reemplaza un curso con instructor. El kitesurf se aprende con un instructor en una escuela reconocida. El simulador simplifica la física real: sirve para entender las maniobras, no para aprender a navegar sin práctica en el agua.
+
+Antes de los ejercicios, el juego muestra un aviso de responsabilidad que hay que aceptar. Se pide una vez cada vez que se abre.
+
+Realizado por fdd. · v. 3
