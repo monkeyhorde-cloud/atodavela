@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#e2001a">
+<title>A toda vela · Guía interactiva de vela ligera y kitesurf</title>
+<meta name="claude:search" content="Juego educativo de vela ligera y kitesurf en español. Cada tema tiene teoría animada y una práctica: simulador de velero, vuelo de kite, nudos para armar, cuestionarios y pasos para ordenar. Guarda estrellas por tema.">
+<style>
+:root{--red:#e2001a;--green:#1c9a3c;--blue:#0b6fd3;--cap:var(--red);--navy:#1b2a6b;--teal:#00747c;--org:#b84e08;--vio:#6a2c91;--ink:#22252c;--mut:#5b6272;--water:#e8eaf3;--line:#d9dce6;--gold:#c8962b}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#cdd2e0;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+.cond{font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;font-stretch:condensed;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+#app{max-width:620px;height:100vh;height:100dvh;margin:0 auto;background:#fff;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(20,30,70,.25)}
+#app.c2{--cap:var(--green)}#app.c5{--cap:var(--blue)}#app.c3{--cap:var(--navy)}#app.c4{--cap:var(--teal)}#app.c6{--cap:var(--org)}#app.c7{--cap:var(--vio)}
+header{flex:none;background:var(--cap);color:#fff;display:flex;align-items:center;gap:8px;padding:env(safe-area-inset-top) 10px 0;height:calc(46px + env(safe-area-inset-top))}
+header button{background:none;border:0;color:#fff;font-size:26px;line-height:1;padding:4px 10px 8px;cursor:pointer}
+header .t{flex:1;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .r{font-size:12px;opacity:.9}
+main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+button{font-family:inherit;touch-action:manipulation}
+/* inicio */
+.hero{background:var(--water);padding:22px 18px 18px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero h1{margin:0 0 6px;color:var(--red);font-size:30px;line-height:1.02}
+.hero p{margin:0;font-size:15px;line-height:1.4;color:#3a3f4b;max-width:30em}
+.hero .how{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.hero .how span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 11px;font-size:13px}
+.hero .how b{color:var(--red)}
+.sec{padding:14px 18px 4px;font-size:15px}
+.sec.c1{color:var(--red)}.sec.c2{color:var(--green)}.sec.c5{color:var(--blue)}.sec.c3{color:var(--navy)}.sec.c4{color:var(--teal)}.sec.c6{color:var(--org)}.sec.c7{color:var(--vio)}
+.mods{list-style:none;margin:0;padding:0 12px}
+.mods li{display:flex;align-items:center;gap:12px;padding:11px 8px;border-bottom:1px solid #eceef4;cursor:pointer}
+.mods li:active{background:#f4f5fa}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.c2 .num,.num.c2{background:var(--green)}.c5 .num,.num.c5{background:var(--blue)}.num.c3{background:var(--navy)}.num.c4{background:var(--teal)}.num.c6{background:var(--org)}.num.c7{background:var(--vio)}
+.mods .b{flex:1;min-width:0}
+.mods .b b{display:block;font-size:16px}
+.mods .b span{font-size:13px;color:var(--mut)}
+.stars{color:var(--gold);font-size:17px;letter-spacing:1px;white-space:nowrap}
+.stars i{color:#cfd3de;font-style:normal}
+.foot{padding:16px 18px 26px;font-size:12px;color:var(--mut);line-height:1.5}
+.foot button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 12px;font-size:14px;margin:0 8px 12px 0;cursor:pointer;color:var(--ink)}
+/* teoria */
+.tabs{display:flex;border-bottom:2px solid var(--cap)}
+.tabs a{flex:1;text-align:center;padding:9px 4px;font-size:14px;color:var(--cap);text-decoration:none;background:#fff}
+.tabs a.on{background:var(--cap);color:#fff}
+.th{padding:14px 18px 22px}
+.th h2{margin:0 0 6px;color:var(--cap);font-size:22px}
+.th .intro{font-size:15px;line-height:1.45;margin:0 0 12px}
+.demo{position:relative;background:var(--water);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:0 0 12px}
+.demo canvas{display:block;width:100%}
+.demo .cap{position:absolute;left:8px;bottom:6px;font-size:11px;color:var(--mut);background:rgba(255,255,255,.7);padding:2px 6px;border-radius:3px}
+ol.steps{list-style:none;margin:0 0 14px;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:7px 8px 7px 40px;font-size:15px;line-height:1.4;border-radius:6px;transition:background .25s}
+ol.steps li:before{content:counter(s);position:absolute;left:6px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+ol.steps li.on{background:#fdeef0}
+.tips{background:#fde6d8;border-radius:6px;overflow:hidden;margin:0 0 12px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.tips h3{margin:0;background:var(--gold);color:#fff;font-size:14px;padding:5px 12px;font-style:italic}
+.tips ul{margin:0;padding:9px 14px 10px 30px;font-size:14px;line-height:1.4}
+.tips li{margin:3px 0}
+.key{background:#111;color:#fff;padding:10px 14px;font-size:14px;line-height:1.4;margin:0 0 14px}
+.key b{color:#ff3b4e;display:block;font-size:12px;letter-spacing:.05em}
+table.orz{border-collapse:collapse;width:100%;font-size:14px;margin:0 0 14px}
+table.orz td{border:1px dashed #e58;padding:5px 8px}
+.go{display:block;width:100%;border:0;border-radius:6px;background:var(--cap);color:#fff;font-size:18px;padding:13px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.go.alt{background:#fff;color:var(--cap);border:2px solid var(--cap);box-shadow:none}
+/* practica */
+.prac{height:100%;display:flex;flex-direction:column}
+.obj{flex:none;padding:7px 12px;font-size:14px;line-height:1.3;border-bottom:1px solid var(--line);min-height:44px;display:flex;align-items:center;gap:8px}
+.obj .n{flex:none;font-size:11px;color:#fff;background:var(--cap);padding:2px 7px;border-radius:3px}
+.stage{flex:1;min-height:200px;position:relative;background:var(--water);overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.toast{position:absolute;left:50%;top:54px;transform:translateX(-50%);background:rgba(17,17,17,.88);color:#fff;font-size:14px;padding:7px 14px;border-radius:18px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:86%;text-align:center}
+.toast.on{opacity:1}
+.cover{position:absolute;inset:0;background:rgba(232,234,243,.86);display:flex;align-items:center;justify-content:center;padding:18px}
+.card{background:#fff;border-radius:8px;box-shadow:0 6px 24px rgba(20,30,70,.3);padding:18px;max-width:340px;width:100%;text-align:center}
+.card h3{margin:0 0 6px;color:var(--cap);font-size:21px}
+.card p{margin:0 0 10px;font-size:14px;line-height:1.4}
+.card ul{list-style:none;margin:0 0 12px;padding:0;font-size:14px;text-align:left}
+.card ul li{padding:4px 0;border-bottom:1px solid #eef0f5}
+.card .stars{font-size:34px;display:block;margin:2px 0 8px}
+.card .go{margin-top:8px;font-size:16px;padding:11px}
+.hud{flex:none;display:flex;gap:6px;padding:6px 8px;border-top:1px solid var(--line);font-size:12px;align-items:center}
+.chip{flex:1;justify-content:center;background:#f1f2f7;border-radius:4px;padding:4px 7px;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.chip.g{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.chip.ok{background:#dff3e3;color:#136c2a}.chip.warn{background:#fde2e5;color:#b00014}.chip.tip{background:#fff2d6;color:#8a5a00}
+.bar{display:inline-block;width:44px;height:7px;background:#d5d9e4;border-radius:4px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--blue);width:0}
+.coach{flex:none;padding:4px 12px 5px;font-size:13.5px;line-height:1.25;min-height:40px;display:flex;align-items:center;border-top:1px solid var(--line)}
+.coach.warn{background:#fde2e5;color:#8f0010}.coach.tip{background:#fff5df;color:#6b4700}.coach.ok{background:#f4f8f4;color:#1d5a2c}
+.ctl{flex:none;display:flex;gap:8px;padding:8px 8px calc(10px + env(safe-area-inset-bottom));background:#eceef4;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.grp{flex:1;min-width:0}
+.grp.sm{flex:.62}
+.grp .gl{font-size:11px;color:var(--mut);text-align:center;margin-bottom:4px;white-space:nowrap}
+.grp .row{display:flex;gap:6px}
+.grp button{flex:1;height:54px;border-radius:8px;border:1px solid #b9bfce;background:#fff;font-size:15px;font-weight:700;color:var(--ink);box-shadow:0 2px 0 #b9bfce;touch-action:none;cursor:pointer;padding:0 2px}
+.grp button small{display:block;font-weight:400;font-size:10.5px;color:var(--mut)}
+.grp button.on{background:var(--cap);color:#fff;border-color:var(--cap);box-shadow:none;transform:translateY(2px)}
+.grp button.on small{color:#fff}
+.gauge{height:5px;background:#d5d9e4;border-radius:3px;margin-top:6px;position:relative}
+.gauge i{position:absolute;top:-3px;width:5px;height:11px;background:var(--ink);border-radius:2px;margin-left:-2px}
+.keys{display:none;font-size:11px;color:var(--mut);text-align:center;padding:0 8px 6px;background:#eceef4}
+@media (hover:hover) and (pointer:fine){.keys{display:block}}
+/* quiz / orden */
+.qz{padding:12px 16px 22px}
+.qz .q{font-size:16px;line-height:1.35;margin:10px 0}
+.qz .opts{display:flex;gap:8px;flex-wrap:wrap}
+.qz .opts button{flex:1;min-width:120px;padding:12px 8px;font-size:15px;border-radius:8px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.qz .opts button.A{border-color:#e2001a;color:#b00014}.qz .opts button.B{border-color:#0b6fd3;color:#0a5aad}
+.qz .opts button.good{background:#dff3e3;border-color:var(--green);color:#136c2a}
+.qz .opts button.bad{background:#fde2e5;border-color:var(--red);color:#b00014}
+.qz .exp{font-size:14.5px;line-height:1.4;padding:10px 12px;border-radius:6px;margin:10px 0;background:#f1f2f7}
+.qz .exp.good{background:#dff3e3}.qz .exp.bad{background:#fde2e5}
+.qz .prog{font-size:12px;color:var(--mut)}
+.ord{list-style:none;margin:10px 0;padding:0}
+.ord li{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:7px;font-size:14.5px;line-height:1.3;cursor:pointer;background:#fff}
+.ord li .num{background:#cfd3de}
+.ord li.done{background:#f4f8f4;border-color:#b8dcc0}
+.ord li.done .num{background:var(--red)}
+.ord li.shake{animation:sh .3s;border-color:var(--red)}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+dl.glo{padding:6px 18px 24px;margin:0}
+dl.glo dt{font-weight:700;color:var(--red);margin-top:10px}
+dl.glo dd{margin:2px 0 0;font-size:14.5px;line-height:1.4}
+.area{display:flex;gap:8px;padding:12px 14px 2px}
+.area button{flex:1;padding:12px 6px;border-radius:8px;border:2px solid var(--line);background:#fff;font-size:15px;color:var(--ink);cursor:pointer}
+.area button small{display:block;font-size:12px;font-weight:400;color:var(--mut);text-transform:none;letter-spacing:0;margin-top:2px}
+.area button.on{border-color:var(--red);color:var(--red);background:#fff6f7}
+.grp button.bad{background:#fde2e5;border-color:var(--red);color:#b00014;box-shadow:none}
+.stage.knot{background:#fff}.stage.knot canvas{touch-action:none}
+/* celular acostado: dibujo a la izquierda, controles a la derecha */
+@media (orientation:landscape) and (max-height:520px){
+ #app{max-width:none}header{height:calc(36px + env(safe-area-inset-top))}header button{font-size:22px;padding:0 10px 4px}
+ .prac{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto auto auto 1fr;}
+ .prac>*{grid-column:2}.prac .stage{grid-column:1;grid-row:1/6;min-height:0}
+ .prac .tabs a{padding:5px 4px}.prac .hud{flex-wrap:wrap}.prac .ctl{align-self:end;grid-row:5}.prac .keys{display:none}
+ .prac .cover{padding:6px}.prac .card{padding:10px 14px;max-height:100%;overflow:auto}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><button id="back" aria-label="Volver">‹</button><div class="t cond" id="ttl"></div><div class="r" id="hr"></div></header>
+  <main id="view"></main>
+</div>
+<script>
+'use strict';
+/* =====================================================================
+   A TODA VELA · Guía interactiva de vela ligera y kitesurf — v2
+   Juego educativo de un solo archivo (HTML + JS, sin dependencias).
+   El viento sopla siempre desde arriba de la pantalla.
+   Rumbo h en grados: 0 = proa al viento (arriba), positivo en sentido horario.
+   ===================================================================== */
+const VERSION='v2';
+const $=(s,r=document)=>r.querySelector(s);
+const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const wrap=a=>{a=(a+180)%360;if(a<0)a+=360;return a-180;};
+function tab(T,x){if(x<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++){if(x<=T[i][0]){const a=T[i-1],b=T[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);}}return T[T.length-1][1];}
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+let NOW=0;
+
+/* ---------- Modelo físico simplificado del barco ---------- */
+const VMAX=40;                      // unidades de mundo por segundo
+const POLAR=[[0,0],[30,0],[38,.12],[45,.62],[60,.8],[90,.95],[120,1],[150,.9],[180,.72]]; // velocidad según ángulo al viento
+const BOPT=[[0,4],[40,8],[45,12],[90,45],[135,68],[180,88]];   // ángulo ideal de botavara según rumbo
+const BIDEAL=[[0,0],[50,0],[62,.25],[90,.5],[135,.75],[168,1],[180,1]]; // orza ideal (fracción levantada)
+const sheetFor=a=>clamp((tab(BOPT,a)-6)/84,0,1);
+function rumbo(a){return a<38?'Zona muerta':a<52?'Ceñida':a<78?'Descuartelar':a<102?'Través':a<158?'Largo':'Popa';}
+const ORZA_TXT=['toda abajo','¼ arriba','½','¾ arriba','arriba'];
+
+class Boat{
+  constructor(o){Object.assign(this,{x:0,y:0,h:90,v:0,sheet:.46,board:.5,rud:0,eff:1,trim:'ok',byLee:false},o);
+    this.side=wrap(this.h)>=0?1:-1; this.sail(0,{}); this.boom=this.side*Math.min(this.sheetAngle(),this.alpha);}
+  get alpha(){return Math.abs(wrap(this.h));}
+  sheetAngle(){return 6+this.sheet*84;}
+  /* actualiza vela, orza, amura y devuelve 'tack' | 'gybe' | null */
+  sail(dt,opt,inp){
+    const a=this.alpha; let ev=null;
+    if(opt.autoSheet){const t=sheetFor(a);this.sheet+=clamp(t-this.sheet,-dt*.9,dt*.9);}
+    else if(inp)this.sheet=clamp(this.sheet+inp.sheet*dt*.5,0,1);
+    if(opt.autoBoard){const t=Math.round(tab(BIDEAL,a)*4)/4;this.board+=clamp(t-this.board,-dt*.7,dt*.7);}
+    const want=wrap(this.h)>=0?1:-1;
+    if(want!==this.side){
+      if(a<90){this.side=want;ev='tack';}
+      else if(180-a>6){this.side=want;ev='gybe';}
+    }
+    this.byLee=(want!==this.side);
+    const sa=this.sheetAngle(), bo=tab(BOPT,a), d=sa-bo;
+    let eff;
+    if(d>=0){const r=Math.max(8,a-bo-3);eff=clamp(1-Math.pow(d/r,1.4),0,1);}
+    else eff=Math.max(.45,1+d/45);
+    this.eff=eff;
+    this.trim=a<38?'nogo':d>=0?(eff<.35?'luff':eff<.8?'eased':'ok'):(eff<.8?'over':'ok');
+    const tgt=this.side*Math.min(sa,a<6?6:a);
+    this.boom+=clamp(tgt-this.boom,-dt*260,dt*260);
+    return ev;
+  }
+  step(dt,inp,opt){
+    this.rud+=clamp(inp.turn-this.rud,-dt*7,dt*7);
+    const tr=64*(.32+.68*clamp(this.v/20,0,1));
+    this.h=wrap(this.h+this.rud*tr*dt);
+    const ev=this.sail(dt,opt,inp);
+    const a=this.alpha;
+    const bf=1-.15*(1-this.board)*clamp((a-100)/60,0,1);
+    const vt=VMAX*tab(POLAR,a)*this.eff*bf;
+    this.v+=(vt-this.v)*dt/(vt>this.v?1.6:2.6);
+    this.v-=this.v*.25*Math.abs(this.rud)*dt;
+    const hr=rad(this.h);
+    this.x+=Math.sin(hr)*this.v*dt; this.y-=Math.cos(hr)*this.v*dt;
+    // abatimiento (deriva lateral a sotavento): crece si la orza está levantada
+    const f=clamp((150-a)/100,0,1)*clamp((a-20)/25,0,1)*(.3+.7*this.eff);
+    const lw=(1+15*this.board)*f;
+    this.x+=this.side*Math.cos(hr)*lw*dt; this.y+=this.side*Math.sin(hr)*lw*dt;
+    // proa al viento y sin arrancada: el viento empuja el barco hacia atrás
+    if(a<40)this.y+=5*(1-clamp(this.v/8,0,1))*dt;
+    return ev;
+  }
+}
+
+/* ---------- Dibujo ---------- */
+const WATER='#e8eaf3';
+function hullPath(c,ox,oy){c.beginPath();c.moveTo(ox,oy-16);c.bezierCurveTo(ox+6.5,oy-8,ox+7.5,oy+3,ox+5.5,oy+13);c.lineTo(ox-5.5,oy+13);c.bezierCurveTo(ox-7.5,oy+3,ox-6.5,oy-8,ox,oy-16);c.closePath();}
+function drawBoat(c,b,o={}){
+  c.save();c.translate(b.x,b.y);c.rotate(rad(b.h));const k=o.scale||1;c.scale(k,k);c.lineJoin='round';c.lineCap='round';
+  c.fillStyle='rgba(40,50,90,.14)';hullPath(c,1.5,2);c.fill();
+  hullPath(c,0,0);c.fillStyle=o.hull||'#fff';c.fill();c.strokeStyle=o.line||'#5d6675';c.lineWidth=1;c.stroke();
+  c.beginPath();c.moveTo(0,-7);c.quadraticCurveTo(4.2,-3,3.6,10.5);c.lineTo(-3.6,10.5);c.quadraticCurveTo(-4.2,-3,0,-7);c.fillStyle='#e3e6ee';c.fill();c.strokeStyle='#aab1c0';c.lineWidth=.6;c.stroke();
+  const r=(b.rud||0)*.6;c.strokeStyle='#3a4150';c.lineWidth=1.5;c.beginPath();c.moveTo(0,13);c.lineTo(Math.sin(r)*5.5,13+Math.cos(r)*5.5);c.stroke();
+  c.lineWidth=.9;c.beginPath();c.moveTo(0,13);c.lineTo(-Math.sin(r)*7,13-Math.cos(r)*7);c.stroke();
+  const sd=b.side||1;
+  c.fillStyle=o.crew||'#1f6fc4';c.beginPath();c.arc(-sd*3.3,5.5,2.3,0,7);c.fill();
+  const bm=rad(b.boom||0),mx=0,my=-6,L=17,ex=mx+Math.sin(bm)*L,ey=my+Math.cos(bm)*L;
+  const px=Math.cos(bm)*sd,py=-Math.sin(bm)*sd;
+  const luff=b.trim==='nogo'||b.trim==='luff';
+  c.beginPath();c.moveTo(mx,my);
+  if(luff){for(let i=1;i<=10;i++){const t=i/10,w=Math.sin(t*Math.PI*3-NOW*16)*1.9*Math.sin(t*Math.PI);c.lineTo(mx+(ex-mx)*t+px*w,my+(ey-my)*t+py*w);}}
+  else{const bel=2.6+3.4*(b.eff==null?1:b.eff);c.quadraticCurveTo((mx+ex)/2+px*bel,(my+ey)/2+py*bel,ex,ey);}
+  c.closePath();c.fillStyle=o.sail||'#f6ebbd';c.fill();c.strokeStyle='#a8893a';c.lineWidth=1.1;c.stroke();
+  c.strokeStyle='#333';c.lineWidth=1.3;c.beginPath();c.moveTo(mx,my);c.lineTo(ex,ey);c.stroke();
+  c.fillStyle='#333';c.beginPath();c.arc(mx,my,1.4,0,7);c.fill();
+  c.restore();
+}
+function drawMotor(c,b){
+  c.save();c.translate(b.x,b.y);c.rotate(rad(b.h));
+  c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=2;c.beginPath();c.moveTo(-5,16);c.lineTo(-10,34);c.moveTo(5,16);c.lineTo(10,34);c.stroke();
+  c.beginPath();c.moveTo(0,-18);c.bezierCurveTo(9,-9,9,4,8,15);c.lineTo(-8,15);c.bezierCurveTo(-9,4,-9,-9,0,-18);c.closePath();
+  c.fillStyle=b.hull||'#fff';c.fill();c.strokeStyle='#5d6675';c.lineWidth=1;c.stroke();
+  c.fillStyle='#2f3a55';c.beginPath();c.moveTo(-5.5,-4);c.quadraticCurveTo(0,-9,5.5,-4);c.lineTo(5,0);c.lineTo(-5,0);c.closePath();c.fill();
+  c.fillStyle='#e3e6ee';c.fillRect(-5,1,10,10);c.fillStyle='#333';c.fillRect(-3,13,6,5);
+  c.restore();
+}
+function drawWaves(c,x0,y0,x1,y1){
+  const g=36;c.lineWidth=1;c.lineCap='round';
+  for(let i=Math.floor(x0/g);i<=Math.ceil(x1/g);i++)for(let j=Math.floor(y0/g);j<=Math.ceil(y1/g);j++){
+    const hsh=Math.sin(i*127.1+j*311.7)*43758.5453,r=hsh-Math.floor(hsh),r2=(r*7.3)%1;
+    const x=i*g+r*g,y=j*g+r2*g,w=4+r2*4;
+    c.strokeStyle='rgba(255,255,255,.95)';c.beginPath();c.moveTo(x-w,y);c.quadraticCurveTo(x,y-3,x+w,y);c.stroke();
+    c.strokeStyle='rgba(120,130,170,.16)';c.beginPath();c.moveTo(x-w,y+1.6);c.quadraticCurveTo(x,y-1.4,x+w,y+1.6);c.stroke();
+  }
+}
+function drawWind(c,x,y,k=1){
+  c.save();c.translate(x,y);c.scale(k,k);const g=c.createLinearGradient(0,0,0,48);g.addColorStop(0,'#9a90dd');g.addColorStop(1,'#2b2f9e');
+  c.fillStyle=g;c.beginPath();c.moveTo(-21,0);c.lineTo(21,0);c.lineTo(21,22);c.lineTo(31,22);c.lineTo(0,48);c.lineTo(-31,22);c.lineTo(-21,22);c.closePath();c.fill();
+  c.fillStyle='#fff';c.font='bold 10px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('VIENTO',0,13);c.restore();
+}
+function drawMark(c,m,label,state){
+  if(state==='active'){c.save();c.setLineDash([4,4]);c.lineDashOffset=-NOW*10;c.strokeStyle='rgba(226,0,26,.6)';c.lineWidth=1.4;c.beginPath();c.arc(m.x,m.y,(m.r||22),0,7);c.stroke();c.restore();}
+  c.beginPath();c.arc(m.x,m.y,9,0,7);c.fillStyle=state==='done'?'#9aa3b5':'#e2001a';c.fill();c.strokeStyle='#fff';c.lineWidth=1.6;c.stroke();
+  c.fillStyle='#fff';c.font='bold 11px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText(state==='done'?'✓':label,m.x,m.y+.5);
+}
+function drawPOB(c,p){
+  c.save();c.translate(p.x,p.y+Math.sin(NOW*3)*.8);
+  c.strokeStyle='#ff7a00';c.lineWidth=3;c.beginPath();c.arc(0,0,6,0,7);c.stroke();
+  c.fillStyle='#f3c9a0';c.beginPath();c.arc(0,0,3,0,7);c.fill();
+  c.strokeStyle='#f3c9a0';c.lineWidth=1.5;c.beginPath();c.moveTo(-3,-2);c.lineTo(-8,-8);c.moveTo(3,-2);c.lineTo(8,-8);c.stroke();
+  c.restore();
+}
+function drawTrail(c,tr){c.fillStyle='#3d6fd6';for(const p of tr){c.beginPath();c.arc(p.x,p.y,1.15,0,7);c.fill();}}
+function drawNoGo(c,x,y,R){
+  c.save();c.translate(x,y);c.beginPath();c.moveTo(0,0);c.arc(0,0,R,rad(-90-38),rad(-90+38));c.closePath();
+  const g=c.createRadialGradient(0,0,0,0,0,R);g.addColorStop(0,'rgba(226,0,26,.26)');g.addColorStop(1,'rgba(226,0,26,.03)');c.fillStyle=g;c.fill();c.restore();
+}
+/* Rosa de rumbos centrada en (x,y). hl = {min,max,side} sector a resaltar */
+function drawRose(c,x,y,R,hl){
+  c.save();c.translate(x,y);
+  drawNoGo(c,0,0,R);
+  c.strokeStyle='rgba(60,80,140,.25)';c.lineWidth=1;c.beginPath();c.arc(0,0,R,0,7);c.stroke();
+  c.setLineDash([3,4]);
+  for(const a of [38,52,78,102,158])for(const s of [-1,1]){const t=rad(s*a-90);c.beginPath();c.moveTo(Math.cos(t)*(R-12),Math.sin(t)*(R-12));c.lineTo(Math.cos(t)*R,Math.sin(t)*R);c.stroke();}
+  c.setLineDash([]);
+  if(hl){c.strokeStyle='#1c9a3c';c.lineWidth=5;c.lineCap='butt';
+    const arc=(a,b)=>{c.beginPath();c.arc(0,0,R,rad(a-90),rad(b-90));c.stroke();};
+    if(hl.side>=0)arc(hl.min,hl.max); if(hl.side<=0)arc(-hl.max,-hl.min);}
+  c.font='bold 9px Arial';c.textAlign='center';c.textBaseline='middle';
+  const lab=(a,t,col)=>{const th=rad(a-90),rr=R+15;c.fillStyle=col||'#3a4a80';c.fillText(t,Math.cos(th)*rr,Math.sin(th)*rr);};
+  lab(0,'ZONA MUERTA','#c00014');
+  for(const s of [-1,1]){lab(s*46,'Ceñida');lab(s*90,'Través');lab(s*132,'Largo');}
+  lab(180,'Popa');
+  c.restore();
+}
+
+class View{
+  constructor(cv,world){this.cv=cv;this.cw=this.ch=0;this.d=this.s=1;this.c=cv.getContext('2d');this.world=world;this.resize();}
+  resize(){const r=this.cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(window.devicePixelRatio||1,2);this.cw=r.width;this.ch=r.height;this.d=d;
+    this.cv.width=Math.round(r.width*d);this.cv.height=Math.round(r.height*d);this.s=Math.min(this.cw/this.world[0],this.ch/this.world[1]);}
+  begin(cam,plain){if(Math.abs(this.cv.clientWidth-this.cw)>1||Math.abs(this.cv.clientHeight-this.ch)>1)this.resize();const c=this.c,s=this.s;c.setTransform(this.d,0,0,this.d,0,0);c.fillStyle=WATER;c.fillRect(0,0,this.cw,this.ch);
+    const cx=cam?cam.x:this.world[0]/2,cy=cam?cam.y:this.world[1]/2;
+    c.translate(this.cw/2,this.ch/2);c.scale(s,s);c.translate(-cx,-cy);
+    if(plain)return c;
+    drawWaves(c,cx-this.cw/2/s,cy-this.ch/2/s,cx+this.cw/2/s,cy+this.ch/2/s);
+    if(!cam){c.save();c.setLineDash([6,6]);c.strokeStyle='rgba(60,80,140,.2)';c.lineWidth=1;c.strokeRect(4,4,this.world[0]-8,this.world[1]-8);c.restore();}
+    return c;}
+  screen(){this.c.setTransform(this.d,0,0,this.d,0,0);return this.c;}
+}
+
+/* ---------- Utilidades de trayectorias para las demos ---------- */
+function roundPath(P,r){const Q=[P[0]];for(let i=1;i<P.length-1;i++){const a=P[i-1],b=P[i],c2=P[i+1];
+    const la=Math.hypot(b[0]-a[0],b[1]-a[1]),lb=Math.hypot(c2[0]-b[0],c2[1]-b[1]),ra=Math.min(r,la*.45),rb=Math.min(r,lb*.45);
+    Q.push([b[0]+(a[0]-b[0])*ra/la,b[1]+(a[1]-b[1])*ra/la],b,[b[0]+(c2[0]-b[0])*rb/lb,b[1]+(c2[1]-b[1])*rb/lb]);}
+  Q.push(P[P.length-1]);let R=Q;
+  for(let k=0;k<3;k++){const S=[R[0]];for(let i=0;i<R.length-1;i++){const a=R[i],b=R[i+1];S.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75]);}S.push(R[R.length-1]);R=S;}
+  return R;}
+function pathMeter(P){const L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+  const at=d=>{d=clamp(d,0,L[L.length-1]);let i=1;while(i<L.length-1&&L[i]<d)i++;const t=(d-L[i-1])/((L[i]-L[i-1])||1);return {x:P[i-1][0]+(P[i][0]-P[i-1][0])*t,y:P[i-1][1]+(P[i][1]-P[i-1][1])*t};};
+  return {total:L[L.length-1],at,hdg:d=>{const a=at(d-4),b=at(d+4);return deg(Math.atan2(b.x-a.x,-(b.y-a.y)));}};}
+
+/* =====================================================================
+   CONTENIDOS: módulos (teoría + práctica)
+   ===================================================================== */
+const COURSE5={marks:[{x:330,y:460,r:24},{x:250,y:80,r:24},{x:60,y:300,r:24}],seq:[0,1,2,0],
+  path:[[50,460],[330,460],[100,230],[250,80],[60,300],[330,460]]};
+
+const MODULES=[
+{id:'rumbos',cap:1,title:'Los rumbos y el viento',desc:'Zona muerta, ceñida, través, largo y popa.',
+ intro:'Un velero no puede navegar directo contra el viento. Cada rumbo tiene nombre según el ángulo entre la proa y el viento, y cada uno pide una vela y una orza distintas.',
+ steps:['<b>Zona muerta:</b> unos 45° a cada lado del viento. La vela flamea, el barco se frena y deja de gobernar.',
+  '<b>Ceñida:</b> lo más cerca del viento que se puede navegar. Vela bien cazada y orza toda abajo.',
+  '<b>Través:</b> viento por el costado, a 90°. Es el rumbo más estable para empezar. Vela a medio filar.',
+  '<b>Largo:</b> viento por la aleta. Suele ser el rumbo más rápido. Vela filada tres cuartos.',
+  '<b>Popa:</b> viento desde atrás. Vela filada del todo y orza arriba.'],
+ tips:['<b>Amurado a babor:</b> el viento entra por babor (izquierda) y la vela trabaja a estribor. Amurado a estribor, al revés.','<b>Orzar</b> es acercar la proa al viento. <b>Derivar</b> es alejarla.','La vela mantiene casi el mismo ángulo con el viento: lo que cambia es la dirección del barco.'],
+ demo:{type:'rose',world:[400,400]},kind:'sim'},
+{id:'vela',cap:1,title:'Cazar y filar la vela',desc:'Regulá la escota para cada rumbo.',
+ intro:'La escota es el acelerador del barco. Con ella abrís o cerrás la vela hasta encontrar el punto en que trabaja mejor.',
+ steps:['<b>Flamea:</b> la vela está demasiado abierta, no empuja. Hay que <b>cazar</b> (tirar de la escota).',
+  '<b>Bien regulada:</b> filá hasta que el borde de ataque (grátil) empiece a flamear y cazá apenas lo justo para que deje de hacerlo.',
+  '<b>Sobrecazada:</b> la vela está demasiado cerrada. El barco escora, abate y pierde velocidad. Hay que <b>filar</b>.'],
+ tips:['Cada cambio de rumbo pide un ajuste: al orzar se caza, al derivar se fila.','La vela también hace girar al barco: para derivar, filá primero la mayor; para orzar, cazá a medida que girás.'],
+ demo:{type:'trim',world:[400,260]},kind:'sim'},
+{id:'orzar',cap:1,title:'De través a ceñida',desc:'Orzá de a poco y cazá la vela.',
+ intro:'Ir ganando barlovento es un trabajo coordinado: timón, escota, orza y peso del cuerpo cambian juntos.',
+ steps:['Partís de <b>través</b>, con la vela a medio filar.','<b>Orzá de a poco:</b> llevá la proa hacia el viento con el timón, sin golpes.','A medida que orzás, <b>cazá la escota</b> y bajá la orza.','Buscá el límite: si el grátil empieza a flamear estás demasiado cerca del viento. Derivá apenas.','En <b>ceñida</b>: vela cazada, orza toda abajo y el peso bien afuera, a barlovento, para llevar el barco plano.'],
+ tips:['Mirá siempre el grátil: es tu indicador de cuánto podés orzar.','Si te pasás y entrás en la zona muerta, el barco se frena enseguida.'],
+ demo:{type:'path',world:[400,300],path:[[30,255],[110,255],[185,236],[255,196],[318,140],[376,86]],r:10,stepAt:[.03,.24,.44,.66,.88]},kind:'sim'},
+{id:'virar',cap:1,title:'Virar por avante',desc:'Cambiá de amura pasando la proa por el viento.',
+ intro:'Para llegar a un punto situado a barlovento se navega en zigzag: se ciñe sobre una amura y luego sobre la otra. Cada cambio, con la proa cruzando el viento, es una virada por avante.',
+ steps:['Mirá que el lugar esté libre y avisá: <b>«¿Listos para virar?»</b>. La tripulación responde <b>«¡Listo!»</b>.','Con buena velocidad, <b>«¡Viro!»</b>: llevá la caña hacia la vela con firmeza y sin brusquedad. La proa busca el viento.','Mientras la proa cruza la zona muerta la vela flamea: agachate bajo la botavara y cambiá de banda.','Cuando la vela toma viento del otro lado, <b>centrá el timón</b>.','En la nueva amura, sentate a barlovento, regulá la vela y seguí ciñendo.'],
+ tips:['Sin velocidad o girando muy lento, quedás proa al viento, sin gobierno.','Cada virada cuesta velocidad: no vires más de lo necesario.'],
+ key:'En el juego, los botones de timón giran la proa a babor o a estribor. En el barco real la caña se mueve al revés: caña a sotavento, el barco orza.',
+ demo:{type:'path',world:[400,360],path:[[70,335],[250,155],[110,15]],r:20,side:-1,stepAt:[.2,.45,.555,.67,.85]},kind:'sim'},
+{id:'trasluchar',cap:1,title:'Popa y trasluchada',desc:'Cambiá de amura con el viento por la popa.',
+ intro:'Trasluchar es cambiar de amura con la popa pasando por el viento. La vela no flamea: cruza de golpe y con fuerza, por eso hay que hacerlo con control.',
+ steps:['Derivá hasta un <b>largo bien abierto</b>, casi en popa. La orza va tres cuartos arriba.','Chequeá que el lugar esté libre: <b>«¿Listos para trasluchar?»</b> — <b>«¡Listo!»</b>.','<b>«¡Trasluchamos!»</b>: seguí derivando suave, con el barco plano, y pasá al centro agachado.','Cuando la popa cruza el viento, la botavara pasa de banda. <b>¡Cabeza abajo!</b>','Apenas cruza, <b>centrá el timón</b> para no seguir girando, sentate a barlovento y regulá la vela.'],
+ tips:['Virada: la <b>proa</b> pasa por el viento. Trasluchada: pasa la <b>popa</b>.','Con el viento justo de atrás la vela puede cruzar sola (trasluchada involuntaria). Un largo muy abierto es más seguro que la popa cerrada.','Después de trasluchar, no orces de más: el barco tiende a seguir girando.'],
+ demo:{type:'path',world:[400,360],path:[[70,20],[240,190],[90,340]],r:26,stepAt:[.12,.36,.47,.545,.68]},kind:'sim'},
+{id:'claves',cap:1,title:'Las cinco claves',desc:'Circuito completo: vela, orza, equilibrio, asiento y rumbo.',
+ intro:'Navegar bien es cuidar cinco cosas a la vez. Están conectadas: cuando cambia una, hay que retocar las otras cuatro.',
+ steps:['<b>Vela:</b> regulada para cada rumbo. Si flamea, cazá; si el barco se clava, filá.','<b>Orza:</b> abajo en ceñida, a la mitad de través, arriba en popa.','<b>Equilibrio:</b> el barco navega mejor plano. El peso de la tripulación compensa la fuerza del viento.','<b>Asiento:</b> peso centrado de proa a popa; un poco adelante en ceñida, un poco atrás en rumbos abiertos.','<b>Rumbo:</b> elegí el mejor camino al destino y revisalo todo el tiempo.'],
+ orza:true,
+ tips:['En este circuito manejás vos la orza: cambiala en cada tramo.','Con la orza arriba en ceñida el barco abate (se va de costado). Con la orza abajo en popa, frena.'],
+ demo:{type:'path',world:[400,520],path:COURSE5.path,r:18,marks:COURSE5.marks,labels:[[190,478,'Través'],[262,338,'Ceñida'],[66,220,'Virada'],[188,104,'Ceñida'],[192,206,'Largo'],[66,326,'Trasluchada'],[222,414,'Largo']]},kind:'sim'},
+{id:'boya',cap:2,title:'Frenar y tomar una boya',desc:'Llegá despacio y detené el barco donde querés.',
+ intro:'Un velero no tiene freno. Se detiene quitándole viento a la vela o poniendo la proa al viento. Llegar a una boya, un muelle o una lancha es cuestión de plan y de velocidad controlada.',
+ steps:['Planificá: acercate a la boya <b>desde sotavento</b>, en un rumbo de ceñida abierta (descuartelar).','Regulá la velocidad con la escota: <b>filá para frenar</b>, cazá un poco para acelerar.','En los últimos metros, <b>orzá hasta proa al viento</b>.','Dejá que el barco se detenga solo junto a la boya.','Tené siempre un plan de escape: si llegás pasado, derivá, alejate y volvé a intentar.'],
+ tips:['Es preferible quedarse corto y dar un empujoncito de vela que llegar con exceso de velocidad.','Recién con el barco amarrado se levanta la orza y se arría la vela.'],
+ demo:{type:'path',world:[400,300],path:[[40,250],[150,250],[262,160],[288,106]],r:16,stepAt:[.08,.36,.72,.97],marks:[{x:292,y:88}],stop:true},kind:'sim'},
+{id:'haa',cap:2,title:'Hombre al agua',desc:'Volvé y detenete junto a la persona.',
+ intro:'Si alguien cae al agua, hay una maniobra pensada para volver con el barco bajo control y frenado, sin pasarle por encima.',
+ steps:['Gritá <b>«¡Hombre al agua!»</b>, no lo pierdas de vista y poné el barco <b>de través</b>.','Alejate entre 10 y 15 esloras: necesitás espacio para maniobrar.','<b>Virá por avante</b> (no trasluches) y volvé hacia la persona.','Derivá a un <b>largo</b> hasta quedar a sotavento de ella.','Orzá a un <b>descuartelar</b> y acercate despacio, llenando y vaciando la vela.','Detené el barco con la persona <b>por barlovento</b>, a la altura del obenque, y subila a bordo.'],
+ tips:['Tranquilizá a la persona: decile que volvés por ella.','Corriente y marea también mueven a quien está en el agua: tenelas en cuenta al planear la aproximación.'],
+ demo:{type:'path',world:[400,340],path:[[40,150],[300,150],[345,125],[335,95],[300,100],[215,160],[205,192],[158,166]],r:12,stepAt:[.19,.38,.59,.75,.9,.985],pob:{x:150,y:150,from:.19},stop:true},kind:'sim'},
+{id:'vuelco',cap:2,title:'Adrizar tras un vuelco',desc:'Ordená los pasos para recuperar el barco.',
+ intro:'Volcar es parte de la vela ligera y no tiene nada de grave más allá de mojarse. Con calma y una rutina clara, el barco vuelve a navegar en un minuto.',
+ steps:['Mantené la calma, comprobá que todos estén bien y <b>no te sueltes del barco</b>.','<b>Soltá la escota</b> para que la vela quede libre.','Rodeá el barco <b>por la popa</b> hasta la orza, sin soltar la escota. La orza tiene que estar toda abajo.','<b>Subite a la orza</b> agarrado de la borda.','<b>Echá el cuerpo hacia atrás:</b> el barco se endereza de a poco.','Cuando el barco se adriza y queda proa al viento, <b>trepá a bordo</b>.','Recuperá timón y escota, achicá el agua y <b>salí de través</b>.'],
+ tips:['En un barco doble, el tripulante se queda en el agua del lado de la bañera y el barco lo «levanta» al adrizarse.','Si quedás debajo del casco o de la vela, hay aire: salí con calma hacia el borde más cercano.'],
+ kind:'order'},
+{id:'reglas',cap:5,title:'Reglas de paso',desc:'¿Quién debe maniobrar para evitar el abordaje?',
+ intro:'En el agua no hay carriles. Unas pocas reglas dicen qué barco tiene que mantenerse apartado cuando dos se cruzan.',
+ steps:['<b>Amuras opuestas:</b> el que navega amurado a babor se mantiene apartado del amurado a estribor.','<b>Misma amura:</b> el barco de barlovento se mantiene apartado del de sotavento.','<b>Alcance:</b> el que alcanza se mantiene apartado del alcanzado, sea a vela o a motor.','<b>Canales angostos:</b> se navega por la derecha.','<b>Motor y vela:</b> el barco a motor cede el paso al velero, salvo buques con poca capacidad de maniobra o limitados por su calado.'],
+ tips:['Truco: si tu botavara está a estribor, navegás amurado a babor y te toca maniobrar.','Tener derecho de paso no alcanza: todos están obligados a evitar el abordaje.','Si vas a maniobrar, hacelo temprano y de forma clara.'],
+ kind:'quiz'}
+];
+
+/* ---------- Prácticas con simulador ---------- */
+const PR={
+rumbos:()=>({world:[400,520],follow:true,ctl:{rud:1},autoSheet:true,autoBoard:true,rose:true,
+  start:{x:0,y:0,h:90,v:26},
+  prompts:[
+   {t:'Poné el barco de <b>través, amurado a babor</b> (viento por la izquierda del barco).',min:80,max:100,side:1},
+   {t:'Orzá hasta <b>ceñida, amurado a babor</b>.',min:40,max:52,side:1},
+   {t:'Seguí orzando: poné la <b>proa al viento</b> y mirá qué pasa con la vela.',min:0,max:14,side:0},
+   {t:'Salí de la zona muerta por la otra banda: <b>ceñida, amurado a estribor</b>.',min:40,max:52,side:-1},
+   {t:'Derivá hasta un <b>largo, amurado a estribor</b>.',min:112,max:150,side:-1},
+   {t:'Seguí derivando hasta <b>popa</b>: viento justo de atrás.',min:166,max:180,side:0},
+   {t:'Completá la vuelta: <b>través, amurado a babor</b>.',min:80,max:100,side:1}],
+  init(st){st.pi=0;st.hold=0;},
+  objective(st){const p=this.prompts[st.pi];return p?`<span>(${st.pi+1}/${this.prompts.length}) ${p.t}</span>`:'';},
+  hl(st){return this.prompts[st.pi];},
+  update(st,dt){const p=this.prompts[st.pi],b=st.boat,a=b.alpha,sd=wrap(b.h)>=0?1:-1;
+    if(a>=p.min&&a<=p.max&&(p.side===0||p.side===sd)){st.hold+=dt;if(st.hold>1.2){st.hold=0;st.pi++;toast('¡Eso es! '+rumbo(a));if(st.pi>=this.prompts.length)return this.score(st);}}
+    else st.hold=0;},
+  hint(st){const b=st.boat;return 'Rumbo actual: '+rumbo(b.alpha).toLowerCase()+'. Mantené el rumbo pedido un instante.';},
+  score(st){const t=st.t;return {stars:t<55?3:t<90?2:1,title:'¡Rosa de rumbos completa!',lines:['Tiempo: '+t.toFixed(0)+' s','Recorriste todos los rumbos sobre las dos amuras.']};}
+}),
+vela:()=>({world:[400,520],follow:true,ctl:{sheet:1},autoBoard:true,
+  start:{x:0,y:0,h:90,v:10,sheet:.95},
+  plan:[[0,90,'Rumbo de través'],[8,47,'El barco orza a ceñida'],[16,90,'Deriva a través'],[23,135,'Deriva a un largo'],[31,174,'Sigue derivando: popa'],[39,90,'Orza de nuevo a través'],[47,null]],
+  init(st){st.seg=-1;},
+  objective(st){const pc=st.q.tt?Math.round(100*st.q.to/st.q.tt):0;const s=this.plan[Math.max(0,st.seg)];return `<span>El barco gobierna solo. Vos regulá la vela con <b>Cazar</b> y <b>Filar</b>. ${s[2]}. Bien regulada: <b>${pc}%</b></span>`;},
+  autopilot(st,inp){let i=0;while(i<this.plan.length-2&&st.t>=this.plan[i+1][0])i++;
+    if(i!==st.seg){st.seg=i;if(i>0)toast(this.plan[i][2]);}
+    inp.turn=clamp((this.plan[i][1]-st.boat.h)/14,-.42,.42);},
+  update(st){if(st.t>=this.plan[this.plan.length-1][0])return this.score(st);},
+  score(st){const pc=Math.round(100*st.q.to/st.q.tt);return {stars:pc>=72?3:pc>=52?2:pc>=30?1:0,title:pc>=30?'Vela regulada':'Hay que seguir practicando',lines:['Tiempo con la vela bien regulada: '+pc+'%',pc>=72?'Ajustaste rápido en cada cambio de rumbo.':'Acordate: al orzar se caza, al derivar se fila.']};}
+}),
+orzar:()=>({world:[400,520],ctl:{rud:1,sheet:1},autoBoard:true,noGo:true,
+  start:{x:30,y:480,h:90,v:24,sheet:.46},
+  marks:[{x:120,y:480,r:22},{x:210,y:455,r:22},{x:290,y:400,r:22},{x:372,y:330,r:22}],seq:[0,1,2,3],
+  objective(st){return `<span>Pasá por las boyas <b>1 a 4</b> en orden. Cada una está más a barlovento: <b>orzá y cazá</b> de a poco.</span>`;},
+  hint(st){return 'Rumbo a la boya '+(st.idx+1)+'. '+rumbo(st.boat.alpha)+'.';},
+  score(st){const t=st.t;return {stars:t<22&&!st.c.irons?3:t<34?2:1,title:'¡De través a ceñida!',lines:['Tiempo: '+t.toFixed(0)+' s','Vela bien regulada: '+pct(st.q)+'%'].concat(st.c.irons?['Entraste '+st.c.irons+' vez/veces en la zona muerta.']:[])};}
+}),
+virar:()=>({world:[400,520],ctl:{rud:1,sheet:1},autoBoard:true,noGo:true,
+  start:{x:200,y:490,h:45,v:22,sheet:.08},
+  marks:[{x:200,y:70,r:24}],seq:[0],
+  objective(st){return `<span>La boya está justo a barlovento. Llegá <b>ciñendo en zigzag</b>, con al menos dos viradas. Viradas limpias: <b>${st.c.tacks}</b></span>`;},
+  hint(st){return 'Ceñí hasta cerca del borde y virá con decisión: no sueltes el timón hasta que la vela tome viento del otro lado.';},
+  score(st){const t=st.t,c=st.c;return {stars:c.tacks>=2&&!c.irons&&t<46?3:c.tacks>=2&&t<75?2:1,title:'¡Boya de barlovento!',lines:['Viradas limpias: '+c.tacks,'Veces que quedaste proa al viento: '+c.irons,'Tiempo: '+t.toFixed(0)+' s']};}
+}),
+trasluchar:()=>({world:[400,520],ctl:{rud:1,sheet:1},autoBoard:true,
+  start:{x:110,y:50,h:126,v:26,sheet:.7},
+  marks:[{x:320,y:200,r:24},{x:90,y:340,r:24},{x:300,y:480,r:24}],seq:[0,1,2],
+  objective(st){return `<span>Bajá con el viento por la aleta pasando por las <b>3 boyas</b>. En cada una, <b>trasluchá</b> (la popa cruza el viento). Trasluchadas controladas: <b>${st.c.cleanGybes}</b></span>`;},
+  hint(st){return 'Al llegar a la boya, derivá suave hasta que la vela cruce y centrá el timón enseguida.';},
+  score(st){const c=st.c,t=st.t;return {stars:c.cleanGybes>=2&&t<48?3:c.gybes>=2?2:1,title:c.gybes>=2?'¡Bien trasluchado!':'Llegaste, pero sin trasluchar',lines:['Trasluchadas: '+c.gybes+' (controladas: '+c.cleanGybes+')','Viradas por avante: '+c.tacks,'Tiempo: '+t.toFixed(0)+' s'].concat(c.gybes<2?['En este ejercicio el cambio de amura se hace con la popa al viento.']:[])};}
+}),
+claves:()=>({world:[400,520],ctl:{rud:1,sheet:1,board:1},noGo:true,
+  start:{x:50,y:460,h:90,v:24,sheet:.46,board:.5},
+  marks:COURSE5.marks,seq:COURSE5.seq,
+  objective(st){const n=['boya 1, de través','boya 2, a barlovento: ceñí y virá','boya 3, al largo','boya 1 de nuevo: trasluchá y largo'][st.idx]||'';return `<span>Circuito: andá a la <b>${n}</b>. Vos manejás la <b>orza</b>.</span>`;},
+  hint(st){const b=st.boat;return rumbo(b.alpha)+': la orza va '+ORZA_TXT[Math.round(tab(BIDEAL,b.alpha)*4)]+'.';},
+  score(st){const q=st.q,tp=pct(q),bp=Math.round(100*q.bo/q.bt),m=(tp+bp)/2,t=st.t;return {stars:m>=68&&t<85?3:m>=48?2:1,title:'¡Circuito completo!',lines:['Vela bien regulada: '+tp+'%','Orza en posición correcta: '+bp+'%','Viradas: '+st.c.tacks+' · Trasluchadas: '+st.c.gybes,'Tiempo: '+t.toFixed(0)+' s']};}
+}),
+boya:()=>({world:[400,520],ctl:{rud:1,sheet:1},autoBoard:true,brake:true,
+  start:{x:40,y:340,h:90,v:24,sheet:.46},
+  marks:[{x:300,y:170,r:26}],seq:[],
+  init(st){st.hold=0;st.passes=0;st.armed=true;},
+  objective(st){return `<span>Detené el barco <b>dentro del círculo</b> de la boya. Acercate desde abajo (sotavento), <b>filá para frenar</b> y terminá orzando.</span>`;},
+  activeMark(){return 0;},
+  update(st,dt){const b=st.boat,m=this.marks[0],d=dist(b,m);
+    if(d<m.r&&b.v<6){st.hold+=dt;if(st.hold>.8)return this.score(st);}else st.hold=0;
+    if(d<15&&b.v>15&&st.armed){st.passes++;st.armed=false;toast('Llegaste con mucha velocidad. Alejate y volvé a intentar.');}
+    if(d>70)st.armed=true;},
+  hint(st){const b=st.boat,d=dist(b,this.marks[0]);return d<90?(b.v>14?'Vas rápido: filá escota para que la vela pierda viento.':'Bien, despacio. Orzá hacia la boya y dejá morir la arrancada.'):'Buscá quedar a sotavento de la boya y acercate en ceñida abierta.';},
+  score(st){const t=st.t;return {stars:st.passes===0&&t<45?3:st.passes<=1?2:1,title:'¡Barco detenido en la boya!',lines:['Pasadas con exceso de velocidad: '+st.passes,'Tiempo: '+t.toFixed(0)+' s']};}
+}),
+haa:()=>({world:[400,520],ctl:{rud:1,sheet:1},autoBoard:true,brake:true,
+  start:{x:50,y:250,h:90,v:28,sheet:.46},
+  init(st){st.hold=0;st.inc=0;st.armed=true;st.pob=null;st.ww=0;},
+  objective(st){return st.pob?`<span><b>¡Hombre al agua!</b> Alejate de través, <b>virá</b>, bajá a sotavento y detenete a su lado, con la persona por barlovento.</span>`:`<span>Navegá de través…</span>`;},
+  update(st,dt){const b=st.boat;
+    if(!st.pob){if(st.t>2.2){st.pob={x:b.x-8,y:b.y};toast('¡HOMBRE AL AGUA!');}return;}
+    const d=dist(b,st.pob);
+    if(d<28&&b.v<7){if(b.y>=st.pob.y-5){st.hold+=dt;if(st.hold>.8)return this.score(st);}
+      else{st.ww+=dt;if(st.ww>1.5){st.ww=-6;toast('Quedaste a barlovento: el barco puede irse sobre la persona. Acercate desde sotavento.');}}}
+    else st.hold=0;
+    if(d<12&&b.v>16&&st.armed){st.inc++;st.armed=false;toast('¡Cuidado! Pasaste muy rápido y muy cerca.');}
+    if(d>60)st.armed=true;},
+  extra(c,st){if(st.pob){c.save();c.setLineDash([4,4]);c.lineDashOffset=-NOW*10;c.strokeStyle='rgba(255,122,0,.7)';c.lineWidth=1.4;c.beginPath();c.arc(st.pob.x,st.pob.y,28,0,7);c.stroke();c.restore();drawPOB(c,st.pob);}},
+  hint(st){if(!st.pob)return 'Mantené el rumbo.';const b=st.boat,d=dist(b,st.pob);
+    if(d<80&&b.y>st.pob.y)return b.v>14?'Estás a sotavento, pero rápido: filá escota.':'Bien: orzá hacia la persona y dejá que el barco se detenga.';
+    return st.c.tacks?'Derivá a un largo para quedar por debajo (a sotavento) de la persona.':'Seguí de través unas esloras y virá por avante.';},
+  score(st){const t=st.t;return {stars:st.inc===0&&t<55?3:st.inc<=1?2:1,title:'¡Persona recuperada!',lines:['Pasadas peligrosas: '+st.inc,'Viradas: '+st.c.tacks+' · Trasluchadas: '+st.c.gybes,'Tiempo: '+t.toFixed(0)+' s'].concat(st.c.gybes?['En esta maniobra conviene virar por avante: trasluchar con una persona en el agua es más riesgoso.']:[])};}
+})
+};
+const pct=q=>q.tt?Math.round(100*q.to/q.tt):0;
+
+/* ---------- Preguntas de reglas de paso ---------- */
+const QUIZ=[
+ {boats:[{l:'A',x:90,y:215,h:50,s:42},{l:'B',x:310,y:215,h:-50,s:42}],ans:'A',exp:'Amuras opuestas: <b>A</b> recibe el viento por babor (amurado a babor) y debe mantenerse apartado de <b>B</b>, que navega amurado a estribor.'},
+ {boats:[{l:'A',x:70,y:175,h:75,s:38},{l:'B',x:70,y:70,h:110,s:40}],ans:'B',exp:'Los dos navegan sobre la misma amura. <b>B</b> está a barlovento (más cerca del viento) y debe mantenerse apartado de <b>A</b>, que está a sotavento.'},
+ {boats:[{l:'A',x:190,y:125,h:90,s:18},{l:'B',x:40,y:133,h:88,s:60}],ans:'B',exp:'<b>B</b> viene más rápido y alcanza a <b>A</b>. El barco que alcanza se mantiene apartado del alcanzado.'},
+ {boats:[{l:'A',x:200,y:30,h:180,s:38,motor:1},{l:'B',x:70,y:150,h:90,s:36}],ans:'A',exp:'El barco a motor (<b>A</b>) cede el paso al velero. Ojo: esto no vale frente a buques grandes con poca maniobra o en canales angostos.'},
+ {boats:[{l:'',x:255,y:135,h:-80,s:30}],q:'¿Sobre qué amura navega este barco?',opts:[['babor','Amurado a babor'],['estribor','Amurado a estribor']],ans:'estribor',exp:'El viento le entra por estribor (su derecha) y la botavara va a babor: navega <b>amurado a estribor</b>. Frente a un barco amurado a babor, tiene derecho de paso.'},
+ {boats:[{l:'A',x:310,y:200,h:-45,s:36},{l:'B',x:120,y:40,h:125,s:40}],ans:'B',exp:'<b>B</b> navega amurado a babor (botavara a estribor) y debe mantenerse apartado de <b>A</b>, amurado a estribor, aunque vayan en rumbos muy distintos.'}
+];
+const GLOS=[['Barlovento','El lado desde donde viene el viento.'],['Sotavento','El lado hacia donde va el viento.'],['Babor / Estribor','Lado izquierdo / derecho del barco, mirando hacia la proa.'],['Proa / Popa','Parte de adelante / de atrás del barco.'],['Amura','Banda por la que el barco recibe el viento. «Amurado a babor»: el viento entra por babor.'],['Orzar','Girar acercando la proa al viento.'],['Derivar','Girar alejando la proa del viento.'],['Cazar','Tirar de la escota para cerrar la vela.'],['Filar','Soltar escota para abrir la vela.'],['Escota','Cabo con el que se regula el ángulo de la vela.'],['Botavara','Palo horizontal que sostiene el borde inferior de la vela mayor.'],['Grátil','Borde de ataque de la vela, el que va contra el palo.'],['Orza','Aleta retráctil bajo el casco que evita que el barco se vaya de costado.'],['Caña','Palanca con la que se mueve el timón.'],['Abatir','Desplazarse de costado, hacia sotavento.'],['Escorar','Inclinarse el barco hacia una banda.'],['Adrizar','Enderezar el barco.'],['Virar por avante','Cambiar de amura pasando la proa por el viento.'],['Trasluchar','Cambiar de amura pasando la popa por el viento.'],['Eslora','Largo del barco.']];
+
+/* =====================================================================
+   INTERFAZ
+   ===================================================================== */
+const store={mem:{},
+  all(){try{return JSON.parse(localStorage.getItem('a-toda-vela')||'{}');}catch(e){return {};}},
+  get(id){return Math.max(this.mem[id]||0,this.all()[id]||0);},
+  set(id,n){this.mem[id]=Math.max(this.mem[id]||0,n);try{const p=this.all();if((p[id]||0)<n){p[id]=n;localStorage.setItem('a-toda-vela',JSON.stringify(p));}}catch(e){}}
+};
+const starsHTML=n=>'<span class="stars">'+'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i></span>';
+let cleanup=null;
+const view=$('#view'),app=$('#app');
+function toast(t){const e=$('#toast');if(!e)return;e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600);}
+function setHeader(t,cap,right){$('#ttl').textContent=t;app.className='c'+(cap||1);$('#hr').textContent=right||'';}
+function route(){
+  if(cleanup){cleanup();cleanup=null;}
+  const h=location.hash.replace(/^#\/?/,'').split('/');
+  $('#back').style.visibility=h[0]&&h[0]!=='kite'?'visible':'hidden';view.scrollTop=0;
+  if(h[0]==='glosario')return viewGlos();
+  const m=MODULES.find(x=>x.id===h[0]);
+  if(!m)return viewHome(h[0]==='kite'?'kite':'vela');
+  if(h[1]==='practica')return ({sim:viewSim,quiz:viewQuiz,order:viewOrder,kite:viewKite,knot:viewKnot,parts:viewParts})[m.kind](m);
+  return viewTheory(m);
+}
+window.addEventListener('hashchange',route);
+$('#back').onclick=()=>{const h=location.hash.replace(/^#\/?/,'').split('/');const m=MODULES.find(x=>x.id===h[0]);location.hash=h[1]==='practica'?'#/'+h[0]:m?homeOf(m):'#/';};
+
+function viewHome(ar){
+  setHeader('Guía de vela y kitesurf',1,VERSION);
+  const sec={1:'Principios básicos',2:'Maniobras de marinería',3:'Antes de salir',4:'Nudos',5:'Reglas de paso',6:'El viento y el kite',7:'Al agua con seguridad'};const mods=MODULES.filter(m=>area(m)===ar),won=a=>MODULES.filter(m=>area(m)===a).reduce((n,m)=>n+store.get(m.id),0),tot=a=>3*MODULES.filter(m=>area(m)===a).length;let last=0,html='';
+  html+=`<div class="hero"><h1 class="cond">A toda vela</h1><p>Aprendé las maniobras fundamentales de la vela ligera y del kitesurf. Cada tema tiene dos pasos: primero mirás cómo se hace y después lo hacés vos.</p>
+  <div class="how"><span><b>1</b> Teoría: la maniobra, paso a paso</span><span><b>2</b> Práctica: lo hacés vos</span></div></div>`;
+  html+=`<div class="area"><button class="cond ${ar==='vela'?'on':''}" data-a="#/">Vela ligera<small>★ ${won('vela')} de ${tot('vela')}</small></button><button class="cond ${ar==='kite'?'on':''}" data-a="#/kite">Kitesurf<small>★ ${won('kite')} de ${tot('kite')}</small></button></div>`;
+  mods.forEach((m,i)=>{if(m.cap!==last){if(last)html+='</ul>';html+=`<div class="sec cond c${m.cap}">${sec[m.cap]}</div><ul class="mods">`;last=m.cap;}
+    html+=`<li data-id="${m.id}"><span class="num c${m.cap}">${i+1}</span><div class="b"><b>${m.title}</b><span>${m.desc}</span></div>${starsHTML(store.get(m.id))}</li>`;});
+  html+=`</ul><div class="foot"><button id="bGlo">Glosario náutico</button><br>
+  Material educativo independiente inspirado en los contenidos de las guías para principiantes de vela ligera y de kitesurf de la ISAF. No es una publicación oficial ni reemplaza un curso con instructor: en el agua, siempre con chaleco y acompañado. Versión ${VERSION}.</div>`;
+  view.innerHTML=html;
+  view.querySelectorAll('.mods li').forEach(li=>li.onclick=()=>location.hash='#/'+li.dataset.id);
+  view.querySelectorAll('.area button').forEach(b=>b.onclick=()=>{const y=view.scrollTop;location.hash=b.dataset.a;setTimeout(()=>view.scrollTop=y,0);});
+  $('#bGlo').onclick=()=>location.hash='#/glosario';
+}
+function viewGlos(){setHeader('Glosario náutico',1);view.innerHTML='<dl class="glo">'+GLOS.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')+'</dl>';}
+function tabsHTML(m,on){return `<div class="tabs cond"><a href="#/${m.id}" class="${on===0?'on':''}">1 · Teoría</a><a href="#/${m.id}/practica" class="${on===1?'on':''}">2 · Práctica</a></div>`;}
+
+/* ---------- Teoría ---------- */
+function viewTheory(m){
+  const n=numOf(m);setHeader(n+'. '+m.title,m.cap);
+  let html=tabsHTML(m,0)+`<div class="th"><h2 class="cond">${m.title}</h2><p class="intro">${m.intro}</p>`;
+  if(m.demo)html+=`<div class="demo"><canvas id="dcv"></canvas>${m.demo.type==='path'?'<div class="cap">Animación · el viento viene de arriba</div>':''}</div>`;
+  html+='<ol class="steps">'+m.steps.map(s=>`<li>${s}</li>`).join('')+'</ol>';
+  if(m.orza)html+='<table class="orz"><tr><td><b>Ceñida</b></td><td>orza toda abajo</td></tr><tr><td><b>Descuartelar</b></td><td>¼ arriba</td></tr><tr><td><b>Través</b></td><td>a la mitad</td></tr><tr><td><b>Largo</b></td><td>¾ arriba</td></tr><tr><td><b>Popa</b></td><td>arriba</td></tr></table>';
+  if(m.key)html+=`<div class="key"><b class="cond">Dato clave</b>${m.key}</div>`;
+  html+='<div class="tips"><h3>Consejos del instructor</h3><ul>'+m.tips.map(t=>`<li>${t}</li>`).join('')+'</ul></div>';
+  html+=`<button class="go cond" id="bGo">Ir a la práctica ▶</button></div>`;
+  view.innerHTML=html;
+  $('#bGo').onclick=()=>location.hash='#/'+m.id+'/practica';
+  if(m.demo)cleanup=runDemo($('#dcv'),m.demo,i=>{view.querySelectorAll('ol.steps li').forEach((li,k)=>li.classList.toggle('on',k===i));});
+}
+function runDemo(cv,demo,onStep){
+  const W=demo.world;cv.style.aspectRatio=W[0]+'/'+W[1];
+  const v=new View(cv,W);let raf,last=0,stop=false,cur=-2;
+  const onR=()=>v.resize();window.addEventListener('resize',onR);
+  let pm,d=0,pause=0,trail=[],boat,td=0;
+  if(demo.type==='path'){pm=pathMeter(roundPath(demo.path,demo.r||16));boat=new Boat({h:pm.hdg(0)});boat.sheet=sheetFor(boat.alpha);boat.sail(0,{});boat.boom=boat.side*boat.sheetAngle();}
+  if(demo.type==='trim')boat=new Boat({x:0,y:0,h:90,sheet:.95});
+  const roseBoats=[45,90,135,-45,-90,-135,180].map(h=>{const b=new Boat({h,x:200+Math.sin(rad(h))*112,y:196-Math.cos(rad(h))*112});b.sheet=sheetFor(b.alpha);b.sail(0,{});b.boom=b.side*Math.min(b.sheetAngle(),b.alpha);return b;});
+  function frame(ts){if(stop)return;const dt=Math.min(.05,(ts-last)/1000||0);last=ts;NOW=ts/1000;
+    if(!v.cw)v.resize();
+    if(demo.type==='draw'){td+=dt;demo.draw(v.begin(null,'plain'),td,i=>{if(i!==cur){cur=i;onStep(i);}});}
+    else if(demo.type==='rose'){const c=v.begin();drawRose(c,200,196,150);roseBoats.forEach(b=>drawBoat(c,b,{scale:1.25}));
+      const nb=new Boat({h:0,x:200,y:60});nb.trim='nogo';nb.boom=Math.sin(NOW*5)*5;drawBoat(c,nb,{scale:1.1});
+      c.font='bold 10px Arial';c.textAlign='center';c.fillStyle='#1c9a3c';c.fillText('AMURADO A ESTRIBOR',78,384);c.fillStyle='#c00014';c.fillText('AMURADO A BABOR',322,384);
+      v.screen();drawWind(v.c,v.cw-32,6,.8);}
+    else if(demo.type==='trim'){td+=dt;const ph=Math.floor(td/3.2)%3;const tg=[.95,sheetFor(90),0][ph];
+      boat.sheet+=clamp(tg-boat.sheet,-dt*.9,dt*.9);boat.step(dt,{turn:clamp((90-boat.h)/10,-1,1),sheet:0},{});
+      if(!trail.length||dist(trail[trail.length-1],boat)>9){trail.push({x:boat.x,y:boat.y});if(trail.length>40)trail.shift();}
+      const c=v.begin({x:boat.x+40,y:boat.y+10});drawTrail(c,trail);drawBoat(c,boat,{scale:3});
+      const s=v.screen();drawWind(s,v.cw-34,6,.8);
+      const txt=['La vela flamea: hay que cazar','Bien regulada: máxima velocidad','Sobrecazada: hay que filar'][ph];
+      s.font='bold 14px Arial';s.textAlign='left';s.fillStyle=ph===1?'#136c2a':'#b00014';s.fillText(txt,12,22);
+      s.fillStyle='#d5d9e4';s.fillRect(12,v.ch-22,120,8);s.fillStyle='#0b6fd3';s.fillRect(12,v.ch-22,120*boat.v/VMAX,8);s.font='11px Arial';s.fillStyle='#5b6272';s.fillText('Velocidad',12,v.ch-28);
+      if(ph!==cur){cur=ph;onStep(ph);}}
+    else{ // path
+      const a=boat.alpha;
+      if(d<pm.total){d+=36*(.3+.7*tab(POLAR,Math.max(a,demo.stop&&d>pm.total*.86?0:42)))*dt;}else{pause+=dt;if(pause>1.6){d=0;pause=0;trail=[];}}
+      const p=pm.at(d);boat.x=p.x;boat.y=p.y;boat.h=pm.hdg(Math.min(d,pm.total-4));boat.sail(dt,{autoSheet:true});
+      if(!trail.length||dist(trail[trail.length-1],p)>7)trail.push({x:p.x,y:p.y});
+      const c=v.begin();
+      c.save();c.strokeStyle='rgba(61,111,214,.22)';c.lineWidth=1.2;c.setLineDash([2,5]);c.beginPath();for(let q=0;q<=pm.total;q+=6){const t=pm.at(q);q?c.lineTo(t.x,t.y):c.moveTo(t.x,t.y);}c.stroke();c.restore();
+      drawTrail(c,trail);
+      (demo.marks||[]).forEach((mk,i)=>drawMark(c,mk,demo.marks.length>1?i+1:'',''));
+      if(demo.pob&&d/pm.total>=demo.pob.from)drawPOB(c,demo.pob);
+      (demo.stepAt||[]).forEach((f,i)=>{const q=pm.at(f*pm.total),hh=rad(pm.hdg(clamp(f*pm.total,4,pm.total-4)));const off=20*(demo.side||1);
+        const mx=q.x-Math.cos(hh)*off,my=q.y-Math.sin(hh)*off;c.globalAlpha=d/pm.total>=f?1:.35;drawMark(c,{x:mx,y:my},i+1,'');c.globalAlpha=1;});
+      c.font='italic 10px Arial';c.fillStyle='#3a4a80';c.textAlign='center';(demo.labels||[]).concat(demo.extra||[]).forEach(l=>c.fillText(l[2],l[0],l[1]));
+      drawBoat(c,boat,{scale:1.6});
+      v.screen();drawWind(v.c,v.cw-32,6,.8);
+      if(demo.stepAt){let i=-1;demo.stepAt.forEach((f,k)=>{if(d/pm.total>=f)i=k;});if(i!==cur){cur=i;onStep(i);}}
+    }
+    raf=requestAnimationFrame(frame);}
+  raf=requestAnimationFrame(frame);
+  return ()=>{stop=true;cancelAnimationFrame(raf);window.removeEventListener('resize',onR);};
+}
+
+/* ---------- Práctica con simulador ---------- */
+function viewSim(m){
+  const n=numOf(m);setHeader(n+'. '+m.title,m.cap);
+  let p,st,started=false;
+  view.innerHTML=`<div class="prac">
+   <div class="obj"><span class="n cond">Objetivo</span><div id="objT"></div></div>
+   <div class="stage"><canvas id="cv"></canvas><div class="toast" id="toast"></div><div class="cover" id="cover"></div></div>
+   <div class="hud"><div class="chip">Velocidad <i class="bar"><b id="cS"></b></i></div><div class="chip" id="cV"></div><div class="chip" id="cO"></div></div>
+   <div class="coach ok" id="coach"></div>
+   <div class="ctl" id="ctl"></div>
+   <div class="keys">Teclado: ← → timón · ↑ cazar · ↓ filar · W / S orza · R reiniciar</div></div>`;
+  const cv=$('#cv'),cover=$('#cover'),ctl=$('#ctl');
+  const keys={};let vw;
+  function reset(){p=PR[m.id]();started=false;
+    st={boat:new Boat(p.start),t:0,idx:0,trail:[],c:{tacks:0,irons:0,gybes:0,cleanGybes:0},q:{tt:0,to:0,bt:0,bo:0},done:false,ironT:0,inIrons:false,tk:null,gy:null};
+    if(p.autoBoard)st.boat.board=Math.round(tab(BIDEAL,st.boat.alpha)*4)/4;
+    if(p.init)p.init(st);
+    vw=new View(cv,p.world);
+    ctl.innerHTML=(p.ctl.rud?`<div class="grp"><div class="gl">TIMÓN · girar la proa</div><div class="row"><button data-k="L">◀<small>a babor</small></button><button data-k="R">▶<small>a estribor</small></button></div></div>`:'')
+     +(p.ctl.board?`<div class="grp sm"><div class="gl">ORZA</div><div class="row"><button data-k="BU">▲</button><button data-k="BD">▼</button></div></div>`:'')
+     +(p.ctl.sheet?`<div class="grp"><div class="gl">ESCOTA · vela</div><div class="row"><button data-k="IN">Cazar<small>cerrar</small></button><button data-k="OUT">Filar<small>abrir</small></button></div><div class="gauge"><i id="gS"></i></div></div>`:'');
+    ctl.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;
+      b.addEventListener('pointerdown',e=>{e.preventDefault();press(k,true);b.classList.add('on');});
+      ['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{press(k,false);b.classList.remove('on');}));
+      b.addEventListener('contextmenu',e=>e.preventDefault());});
+    cover.style.display='flex';
+    cover.innerHTML=`<div class="card"><h3 class="cond">${m.title}</h3><p>${p.objective(st).replace(/<\/?span>/g,'')}</p><p style="color:#5b6272;font-size:13px">El viento viene de arriba. Los botones de timón giran la proa hacia babor o estribor <i>del barco</i>.</p><button class="go cond" id="bStart">▶ Empezar</button></div>`;
+    $('#bStart').onclick=start;hud(true);}
+  function start(){started=true;cover.style.display='none';}
+  function press(k,on){if(on&&!started&&!st.done)start();
+    if(on&&st&&!st.done&&p.ctl.board){if(k==='BU')st.boat.board=clamp(st.boat.board+.25,0,1);if(k==='BD')st.boat.board=clamp(st.boat.board-.25,0,1);}
+    keys[k]=on;}
+  const KM={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'IN',ArrowDown:'OUT',KeyW:'BU',KeyS:'BD',KeyA:'L',KeyD:'R'};
+  const kd=e=>{if(e.code==='KeyR'){reset();return;}const k=KM[e.code];if(!k)return;e.preventDefault();if(!e.repeat)press(k,true);};
+  const ku=e=>{const k=KM[e.code];if(k)press(k,false);};
+  window.addEventListener('keydown',kd);window.addEventListener('keyup',ku);
+  const onR=()=>vw&&vw.resize();window.addEventListener('resize',onR);
+  function track(ev,dt){const b=st.boat,c=st.c,a=b.alpha;
+    if(ev==='tack')st.tk=st.t;
+    if(st.tk!=null){if(a>=40&&b.v>=11){c.tacks++;st.tk=null;if(!p.follow)toast('¡Buena virada!');}else if(st.t-st.tk>7)st.tk=null;}
+    if(a<36&&b.v<3){st.ironT+=dt;if(st.ironT>.8&&!st.inIrons){st.inIrons=true;c.irons++;}}else{st.ironT=0;if(a>42&&b.v>5)st.inIrons=false;}
+    if(ev==='gybe'){c.gybes++;st.gy={t:st.t,ok:true};}
+    if(st.gy){if(a<95)st.gy.ok=false;if(st.t-st.gy.t>2.5){if(st.gy.ok){c.cleanGybes++;if(!p.follow)toast('Trasluchada controlada');}else if(!p.follow)toast('Trasluchaste, pero orzaste de más al salir');st.gy=null;}}
+    if(a>=40){st.q.tt+=dt;if(b.trim==='ok')st.q.to+=dt;}
+    st.q.bt+=dt;if(Math.abs(b.board-tab(BIDEAL,a))<=.26)st.q.bo+=dt;}
+  function coach(){const b=st.boat;
+    if(st.inIrons)return ['warn','Quedaste proa al viento: el barco no avanza ni gobierna. Mantené el timón a una banda hasta que la vela tome viento.'];
+    if(b.trim==='nogo'&&p.ctl.rud&&!p.rose)return ['warn','Zona muerta: la vela flamea y el barco se frena. '+(p.brake?'Sirve para detenerse.':'Derivá para volver a ceñida.')];
+    if(b.byLee)return ['warn','El viento entra por la banda de la vela: puede trasluchar sola. Definí el rumbo.'];
+    if(!p.autoSheet){
+      if(b.trim==='luff')return p.brake?['tip','Vela flameando: el barco pierde velocidad.']:['warn','La vela flamea: cazá escota.'];
+      if(b.trim==='eased')return ['tip','Vela un poco abierta: cazá apenas.'];
+      if(b.trim==='over')return ['warn','Vela sobrecazada: filá un poco y ganás velocidad.'];}
+    if(p.ctl.board){const d=b.board-tab(BIDEAL,b.alpha);if(d>.3)return ['tip','Orza muy arriba para este rumbo: bajala (▼).'];if(d<-.3)return ['tip','Orza muy abajo para este rumbo: subila (▲).'];}
+    return ['ok',(p.hint&&p.hint(st))||'Bien: vela regulada para este rumbo.'];}
+  let hudT=0;
+  function hud(force){const b=st.boat;
+    $('#objT').innerHTML=p.objective(st);
+    $('#cS').style.width=Math.round(100*clamp(b.v/VMAX,0,1))+'%';
+    const tv={ok:['ok','Vela bien'],luff:['warn','Flamea'],eased:['tip','Abierta'],over:['warn','Sobrecazada'],nogo:['warn','Flamea']}[b.trim];
+    const cV=$('#cV');cV.className='chip '+tv[0];cV.textContent=tv[1];
+    $('#cO').textContent='Orza '+['abajo','¼','½','¾','arriba'][Math.round(b.board*4)];
+    const g=$('#gS');if(g)g.style.left=(b.sheet*100)+'%';
+    const ch=coach(),ce=$('#coach');ce.className='coach '+ch[0];ce.textContent=ch[1];}
+  function finish(res){st.done=true;store.set(m.id,res.stars);
+    const nx=nextOf(m);
+    cover.style.display='flex';
+    cover.innerHTML=`<div class="card"><h3 class="cond">${res.title}</h3>${starsHTML(res.stars)}<ul>${res.lines.map(l=>`<li>${l}</li>`).join('')}</ul>
+      <button class="go cond" id="bAgain">↺ Reintentar</button>${nx?`<button class="go alt cond" id="bNext">Siguiente: ${nx.title} ▶</button>`:`<button class="go alt cond" id="bNext">Volver al inicio</button>`}</div>`;
+    $('#bAgain').onclick=reset;$('#bNext').onclick=()=>location.hash=nx?'#/'+nx.id:homeOf(m);}
+  let raf,last=0,stop=false;
+  function frame(ts){if(stop)return;const dt=Math.min(.05,(ts-last)/1000||0);last=ts;NOW=ts/1000;
+    if(!vw.cw){vw.resize();if(!vw.cw){raf=requestAnimationFrame(frame);return;}}
+    const b=st.boat;
+    // __speed y __bot son ganchos de prueba (aceleran la simulación o la manejan con un piloto automático)
+    for(let k=0,N=window.__speed||1;k<N&&started&&!st.done;k++){
+      if(window.__bot)window.__bot(st,p,keys);
+      const inp={turn:(keys.R?1:0)-(keys.L?1:0),sheet:(keys.OUT?1:0)-(keys.IN?1:0)};
+      if(p.autopilot)p.autopilot(st,inp);
+      const ev=b.step(dt,inp,p);st.t+=dt;track(ev,dt);
+      if(!p.follow){const W=p.world;const x=clamp(b.x,12,W[0]-12),y=clamp(b.y,12,W[1]-12);if(x!==b.x||y!==b.y){b.x=x;b.y=y;b.v*=1-dt*2;if(!st.edge||st.t-st.edge>4){st.edge=st.t;toast('Límite del área de práctica: cambiá de rumbo.');}}}
+      const tr=st.trail;if(!tr.length||dist(tr[tr.length-1],b)>7){tr.push({x:b.x,y:b.y});if(tr.length>260)tr.shift();}
+      let res=null;
+      if(p.seq&&p.seq.length&&st.idx<p.seq.length){const mk=p.marks[p.seq[st.idx]];if(dist(b,mk)<mk.r){st.idx++;if(st.idx>=p.seq.length)res=p.score(st);else toast('Boya '+(p.seq[st.idx-1]+1)+' ✓');}}
+      if(!res&&p.update)res=p.update(st,dt);
+      if(res){window.__last=res;finish(res);}
+    }
+    // dibujo
+    const c=vw.begin(p.follow?{x:b.x,y:b.y}:null);
+    if(p.rose)drawRose(c,b.x,b.y,96,p.hl(st));
+    else if(p.noGo)drawNoGo(c,b.x,b.y,64);
+    drawTrail(c,st.trail);
+    if(p.marks){const act=p.activeMark?p.activeMark():(p.seq[st.idx]);const doneSet=new Set(p.seq.slice(0,st.idx));
+      p.marks.forEach((mk,i)=>drawMark(c,mk,p.marks.length>1?i+1:'',i===act&&!st.done?'active':(doneSet.has(i)&&p.seq.indexOf(i,st.idx)<0?'done':'')));}
+    if(p.extra)p.extra(c,st);
+    drawBoat(c,b,{scale:p.follow?2.4:1.9});
+    const s=vw.screen();drawWind(s,vw.cw-36,8,.85);
+    const rt=rumbo(b.alpha)+(b.alpha>=38?' · amurado a '+(b.side>0?'babor':'estribor'):'');
+    s.font='bold 12px Arial';const rw=s.measureText(rt).width+18;s.fillStyle='rgba(255,255,255,.88)';s.beginPath();
+    if(s.roundRect)s.roundRect(8,8,rw,22,11);else s.rect(8,8,rw,22);s.fill();
+    s.fillStyle='#22252c';s.textAlign='left';s.textBaseline='middle';s.fillText(rt,17,19.5);
+    hudT+=dt;if(hudT>.12){hudT=0;if(!st.done)hud();}
+    raf=requestAnimationFrame(frame);}
+  reset();raf=requestAnimationFrame(frame);
+  cleanup=()=>{stop=true;cancelAnimationFrame(raf);window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);window.removeEventListener('resize',onR);};
+}
+
+/* ---------- Práctica: reglas de paso ---------- */
+function viewQuiz(m){
+  const n=numOf(m);setHeader(n+'. '+m.title,m.cap);
+  const QZ=m.quiz||QUIZ;let qi=0,ok=0,answered=false,raf,stop=false,last=0,t=0,vw;
+  const COL={A:{hull:'#ffd9dc',line:'#b00014',crew:'#b00014'},B:{hull:'#d5e6fb',line:'#0a5aad',crew:'#0a5aad'},'':{}};
+  function show(){const q=QZ[qi];answered=false;t=0;
+    const opts=q.opts||[['A','Barco A (rojo)'],['B','Barco B (azul)']];
+    view.innerHTML=tabsHTML(m,1)+`<div class="qz"><div class="prog">Situación ${qi+1} de ${QZ.length}</div>
+      ${q.boats||q.fig?'<div class="demo"><canvas id="qcv" style="aspect-ratio:400/250"></canvas></div>':''}
+      <div class="q">${q.q||'Estos dos barcos van a cruzarse. <b>¿Cuál debe maniobrar para mantenerse apartado?</b>'}</div>
+      <div class="opts">${opts.map(o=>`<button data-a="${o[0]}" class="${o[0]}">${o[1]}</button>`).join('')}</div><div id="exp"></div></div>`;
+    vw=$('#qcv')?new View($('#qcv'),[400,250]):null;
+    view.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const good=b.dataset.a===q.ans;if(good)ok++;
+      view.querySelectorAll('.opts button').forEach(x=>{if(x.dataset.a===q.ans)x.classList.add('good');else if(x===b)x.classList.add('bad');});
+      $('#exp').innerHTML=`<div class="exp ${good?'good':'bad'}"><b>${good?'¡Correcto!':'No esta vez.'}</b> ${q.exp}</div><button class="go cond" id="bN">${qi<QZ.length-1?'Siguiente situación ▶':'Ver resultado'}</button>`;
+      $('#bN').onclick=()=>{qi++;qi<QZ.length?show():end();};$('#bN').scrollIntoView({block:'nearest'});});}
+  function end(){const stars=ok===QZ.length?3:ok>=QZ.length*.65?2:ok>=QZ.length*.5?1:0;store.set(m.id,stars);
+    view.innerHTML=tabsHTML(m,1)+`<div class="qz"><div class="card" style="margin:20px auto;box-shadow:none;border:1px solid var(--line)"><h3 class="cond">${m.title}</h3>${starsHTML(stars)}<p>Respuestas correctas: <b>${ok} de ${QZ.length}</b></p><button class="go cond" id="bA">↺ Reintentar</button><button class="go alt cond" id="bH">${nextOf(m)?'Siguiente: '+nextOf(m).title+' ▶':'Volver al inicio'}</button></div></div>`;
+    $('#bA').onclick=()=>{qi=0;ok=0;show();};$('#bH').onclick=()=>location.hash=nextOf(m)?'#/'+nextOf(m).id:homeOf(m);}
+  function frame(ts){if(stop)return;const dt=Math.min(.05,(ts-last)/1000||0);last=ts;NOW=ts/1000;
+    const cv=$('#qcv');if(cv&&vw&&vw.cv===cv&&(vw.cw||(vw.resize(),vw.cw))){t+=dt;if(t>3.4)t=0;const tt=Math.min(t,2.6);
+      const q=QZ[qi];if(q.fig){q.fig(vw.begin(null,'plain'),t);}else{const c=vw.begin();
+      q.boats.forEach(o=>{const x=o.x+Math.sin(rad(o.h))*o.s*tt,y=o.y-Math.cos(rad(o.h))*o.s*tt;
+        c.save();c.strokeStyle='rgba(61,111,214,.5)';c.setLineDash([2,5]);c.lineWidth=1.3;c.beginPath();c.moveTo(o.x,o.y);c.lineTo(x,y);c.stroke();c.restore();
+        if(o.motor)drawMotor(c,{x,y,h:o.h,hull:COL[o.l].hull});
+        else{const b=new Boat({x,y,h:o.h});b.sheet=sheetFor(b.alpha);b.sail(0,{});b.boom=b.side*Math.min(b.sheetAngle(),b.alpha);drawBoat(c,b,Object.assign({scale:1.5},COL[o.l]));}
+        if(o.l){c.font='bold 14px Arial';c.textAlign='center';c.textBaseline='middle';c.fillStyle=COL[o.l].line;c.fillText(o.l,x-Math.sin(rad(o.h))*34,y+Math.cos(rad(o.h))*34);}
+      });
+      vw.screen();drawWind(vw.c,vw.cw-32,6,.8);}}
+    raf=requestAnimationFrame(frame);}
+  const onR=()=>vw&&vw.resize();window.addEventListener('resize',onR);
+  show();raf=requestAnimationFrame(frame);
+  cleanup=()=>{stop=true;cancelAnimationFrame(raf);window.removeEventListener('resize',onR);};
+}
+
+/* ---------- Práctica: ordenar los pasos ---------- */
+function viewOrder(m){
+  const n=numOf(m);setHeader(n+'. '+m.title,m.cap);
+  let next=0,err=0;
+  function show(){next=0;err=0;
+    const items=m.steps.map((s,i)=>({s,i}));for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}
+    if(items.every((it,k)=>it.i===k))items.push(items.shift());
+    view.innerHTML=tabsHTML(m,1)+`<div class="qz"><div class="q">${m.orden?m.orden.q:'El barco volcó. <b>Tocá los pasos en el orden correcto</b> para adrizarlo y volver a navegar.'}</div><ul class="ord">${items.map(it=>`<li data-i="${it.i}"><span class="num">?</span><span>${it.s}</span></li>`).join('')}</ul><div id="exp"></div></div>`;
+    view.querySelectorAll('.ord li').forEach(li=>li.onclick=()=>{if(li.classList.contains('done'))return;
+      if(+li.dataset.i===next){next++;li.classList.add('done');li.querySelector('.num').textContent=next;li.parentNode.insertBefore(li,li.parentNode.children[next-1]);if(next===m.steps.length)end();}
+      else{err++;li.classList.remove('shake');void li.offsetWidth;li.classList.add('shake');}});}
+  function end(){const stars=err===0?3:err<=2?2:1;store.set(m.id,stars);const nx=nextOf(m);
+    $('#exp').innerHTML=`<div class="card" style="margin:14px auto;box-shadow:none;border:1px solid var(--line)"><h3 class="cond">${m.orden?m.orden.ok:'¡Barco adrizado!'}</h3>${starsHTML(stars)}<p>Errores: <b>${err}</b></p><button class="go cond" id="bA">↺ Reintentar</button><button class="go alt cond" id="bH">${nx?'Siguiente: '+nx.title+' ▶':'Volver al inicio'}</button></div>`;
+    $('#bA').onclick=show;$('#bH').onclick=()=>location.hash=nx?'#/'+nx.id:homeOf(m);$('#bH').scrollIntoView({block:'nearest'});}
+  show();
+}
+/* =====================================================================
+   SECCIONES NUEVAS (v2)
+   Vela ligera: 3 «Antes de salir» y 4 «Nudos». Kitesurf: 6 y 7.
+   ===================================================================== */
+const line=(c,P,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();};
+const poly=(c,P,fill,st,w)=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();if(fill){c.fillStyle=fill;c.fill();}if(st){c.strokeStyle=st;c.lineWidth=w||1;c.stroke();}};
+const txt=(c,t,x,y,o={})=>{c.font=(o.b===0?'':'bold ')+(o.s||12)+'px Arial';c.textAlign=o.a||'center';c.textBaseline='middle';c.fillStyle=o.c||'#22252c';c.fillText(t,x,y);};
+const arrow=(c,x0,y0,x1,y1,col='#2b2f9e',w=3)=>{line(c,[[x0,y0],[x1,y1]],col,w);const a=Math.atan2(y1-y0,x1-x0),k=6+w;poly(c,[[x1+Math.cos(a)*k,y1+Math.sin(a)*k],[x1+Math.cos(a+2.3)*k,y1+Math.sin(a+2.3)*k],[x1+Math.cos(a-2.3)*k,y1+Math.sin(a-2.3)*k]],col);};
+
+/* ---------- Partes del barco ---------- */
+const PARTS=[
+ {n:'Mástil',p:[[160,34],[160,300]],d:'Sostiene las velas.'},
+ {n:'Botavara',p:[[162,245],[312,245]],d:'Sostiene el borde inferior de la mayor.'},
+ {n:'Mayor',area:[[170,60],[170,238],[298,238],[262,150]],d:'La vela principal, detrás del mástil.'},
+ {n:'Foque',area:[[150,110],[92,278],[146,268]],d:'La vela de adelante.'},
+ {n:'Obenque',p:[[162,95],[212,300]],d:'Cable que sostiene el mástil hacia los costados.'},
+ {n:'Estay de proa',p:[[72,300],[157,84]],d:'Cable que sostiene el mástil hacia adelante.'},
+ {n:'Orza',area:[[186,338],[214,338],[208,392],[182,392]],d:'Evita que el barco se vaya de costado.'},
+ {n:'Timón',area:[[338,300],[354,300],[352,372],[336,372]],d:'La pala que hace girar el barco.'},
+ {n:'Caña',p:[[282,290],[340,296]],d:'La palanca que mueve el timón.'},
+ {n:'Escota de la mayor',p:[[268,247],[262,304]],d:'Abre y cierra la mayor.'},
+ {n:'Contra (kicker)',p:[[163,286],[200,248]],d:'Tira de la botavara hacia abajo.'}
+];
+function segDist(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy),0,1);return Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t);}
+function partDist(q,x,y){const P=q.p||q.area;let d=1e9;for(let i=0;i<P.length-(q.p?1:0);i++)d=Math.min(d,segDist(x,y,P[i],P[(i+1)%P.length]));
+  if(q.area){let ins=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>y)!==(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])ins=!ins;if(ins)d=9;}
+  return d;}
+function drawDinghy(c,hl){
+  c.fillStyle='#c9dbea';c.fillRect(-900,326,2200,900);
+  poly(c,PARTS[6].area,'#c3c8d6','#5d6675');poly(c,PARTS[7].area,'#c3c8d6','#5d6675');
+  c.beginPath();c.moveTo(62,300);c.lineTo(340,300);c.lineTo(334,330);c.quadraticCurveTo(180,352,98,330);c.quadraticCurveTo(74,318,62,300);c.closePath();c.fillStyle='#fff';c.fill();c.strokeStyle='#5d6675';c.lineWidth=2;c.stroke();
+  line(c,[[74,309],[338,309]],'#e2001a',3);
+  c.beginPath();c.moveTo(164,44);c.quadraticCurveTo(268,130,306,240);c.lineTo(164,240);c.closePath();c.fillStyle='#f6ebbd';c.fill();c.strokeStyle='#a8893a';c.lineWidth=1.5;c.stroke();
+  for(const y of [105,150,195])line(c,[[164+(y-44)*.62,y+4],[164+(y-44)*.62-34,y+9]],'#cdb871',2);
+  c.beginPath();c.moveTo(154,98);c.lineTo(80,292);c.quadraticCurveTo(120,288,150,272);c.quadraticCurveTo(142,180,154,98);c.closePath();c.fillStyle='#f6ebbd';c.fill();c.strokeStyle='#a8893a';c.lineWidth=1.5;c.stroke();
+  line(c,PARTS[5].p,'#7b8494',1.5);line(c,PARTS[4].p,'#7b8494',1.5);
+  line(c,PARTS[0].p,'#333',5);line(c,PARTS[1].p,'#333',5);line(c,PARTS[8].p,'#7a4b1c',4);line(c,PARTS[9].p,'#0b6fd3',2.5);line(c,PARTS[10].p,'#1c9a3c',2.5);
+  (hl||[]).forEach(h=>{const q=PARTS[h.i];c.globalAlpha=.75;if(q.area)poly(c,q.area,h.col);else line(c,q.p,h.col,9);c.globalAlpha=1;});
+}
+function drawPartsDemo(c,t,step){const i=Math.floor(t/2.2)%PARTS.length,q=PARTS[i];drawDinghy(c,[{i,col:'#e2001a'}]);txt(c,q.n,12,18,{a:'left',s:17,c:'#e2001a'});txt(c,q.d,12,388,{a:'left',s:13,b:0});}
+
+/* ---------- Nudos: cada cabo es una lista de puntos [x,y,(1 = pasa por atrás del objeto)] ----------
+   under: índices de punto donde la punta pasa POR DEBAJO de lo que ya está.
+   gates: decisiones de la práctica {k: punto, ans:'d' adelante | 'a' atrás, q: pregunta} */
+const KNOTS={
+ocho:{P:[[172,292],[166,240],[176,196],[208,152],[232,108],[226,70],[196,50],[166,66],[160,104],[186,146],[222,186],[232,222],[204,246],[164,238],[130,214],[126,172],[148,132],[196,96],[246,84],[290,64]],
+  under:[13,18],stepAt:[0,8,12,15,18],
+  gates:[{k:9,ans:'d',q:'La punta cruza el firme para cerrar el lazo.'},{k:12.4,ans:'a',q:'Ahora rodeás el firme.'},{k:15.7,ans:'d',q:'Entrás al lazo de arriba.'},{k:17.4,ans:'a',q:'Salís del lazo por el otro lado.'}]},
+asdeguia:{P:[[182,6],[172,40],[160,78],[158,112],[176,142],[208,148],[236,126],[236,92],[206,72],[176,82],[158,112],[148,152],[146,200],[176,250],[226,266],[274,244],[290,200],[270,156],[238,126],[216,98],[200,72],[186,46],[166,38],[142,46],[132,72],[146,98],[176,122],[204,146],[222,176],[226,212]],
+  under:[18,22,27],stepAt:[0,15,18,21,24,28],
+  gates:[{k:9.3,ans:'d',q:'Formás el lazo chico: la punta cruza el firme.'},{k:17.2,ans:'a',q:'La punta entra al lazo chico desde abajo.'},{k:21.3,ans:'a',q:'Rodeás el firme.'},{k:24.6,ans:'d',q:'Volvés a bajar hacia el lazo chico.'},{k:26.3,ans:'a',q:'Salís del lazo chico.'}]},
+ballestrinque:{obj:'pole',P:[[196,294],[194,230],[192,170],[182,128],[162,96],[140,92],[128,112,1],[126,132,1],[130,160],[150,176],[178,158],[200,128],[222,96],[246,92],[260,112,1],[262,136,1],[254,164],[234,170],[216,146],[208,110],[206,66],[210,20]],
+  under:[18.6],stepAt:[0,5,10,15,18,21],
+  gates:[{k:5,ans:'a',q:'Pasaste por arriba del palo. ¿Por dónde baja la punta?'},{k:9.6,ans:'d',q:'La punta cruza en diagonal sobre el firme.'},{k:13,ans:'a',q:'Segunda vuelta al palo.'},{k:17.4,ans:'a',q:'Cerrás el nudo: la punta y la diagonal.'}]},
+cornamusa:{obj:'cleat',P:[[276,4],[274,90],[268,170],[244,214],[222,222,1],[178,220,1],[152,200],[138,150],[152,100],[178,82,1],[222,82,1],[248,98],[252,124],[226,142],[200,154],[172,172],[150,206],[154,232],[180,242,1],[220,242,1],[248,232],[256,206],[232,174],[200,146],[168,116],[152,88],[160,66],[180,60,1],[220,60,1],[244,70],[254,102],[238,122],[198,143],[150,166],[92,206]],
+  under:[32],stepAt:[0,4,13,22,29,33],
+  gates:[{k:3.3,ans:'a',q:'Primera vuelta: ¿por dónde pasa el cabo en la base?'},{k:12.4,ans:'d',q:'Empezás el ocho: cruzás la cornamusa en diagonal.'},{k:21.4,ans:'d',q:'Segunda diagonal del ocho.'},{k:30.8,ans:'a',q:'Último cruce, el que traba: la punta y la diagonal anterior.'}]}
+};
+const KN=12;
+function buildKnot(K){if(K.S)return K;const P=K.P,S=[];
+  for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],d=P[i+1],e=P[Math.min(P.length-1,i+2)];
+    for(let j=0;j<KN;j++){const t=j/KN,t2=t*t,t3=t2*t,f=k=>.5*(2*b[k]+(d[k]-a[k])*t+(2*a[k]-5*b[k]+4*d[k]-e[k])*t2+(3*b[k]-a[k]-3*d[k]+e[k])*t3);S.push({x:f(0),y:f(1),back:!!((t<.5?b:d)[2])});}}
+  S.push({x:P[P.length-1][0],y:P[P.length-1][1],back:false});
+  const X=[];for(let i=0;i<S.length-1;i++)for(let j=i+6;j<S.length-1;j++){const a=S[i],b=S[i+1],p=S[j],q=S[j+1];const den=(b.x-a.x)*(q.y-p.y)-(b.y-a.y)*(q.x-p.x);if(!den)continue;
+    const u=((p.x-a.x)*(q.y-p.y)-(p.y-a.y)*(q.x-p.x))/den,v=((p.x-a.x)*(b.y-a.y)-(p.y-a.y)*(b.x-a.x))/den;
+    if(u>=0&&u<1&&v>=0&&v<1&&!a.back&&!p.back)X.push({i,j,x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,under:K.under.some(k=>Math.abs(j/KN-k)<.75)});}
+  K.S=S;K.X=X;return K;}
+function drawRope(c,K,upTo,ghost){buildKnot(K);const S=K.S,n=clamp(Math.floor(upTo),1,S.length-1);
+  const seg=(i)=>{const a=S[i],b=S[i+1],z=S[Math.max(0,i-1)];c.lineCap='butt';c.strokeStyle='#12386f';c.lineWidth=12;c.beginPath();c.moveTo(a.x+(z.x-a.x)*.35,a.y+(z.y-a.y)*.35);c.lineTo(b.x+(b.x-a.x)*.2,b.y+(b.y-a.y)*.2);c.stroke();
+    c.lineCap='round';c.strokeStyle='#6aa9ea';c.lineWidth=8.6;c.beginPath();c.moveTo(z.x,z.y);c.lineTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();};
+  if(ghost){c.save();c.setLineDash([3,7]);line(c,S.map(p=>[p.x,p.y]),'rgba(60,80,140,.3)',2);c.restore();}
+  for(let i=0;i<n;i++)if(S[i].back)seg(i);
+  if(K.obj==='pole'){const g=c.createLinearGradient(0,106,0,150);g.addColorStop(0,'#8d8f9b');g.addColorStop(.4,'#e9eaf0');g.addColorStop(1,'#6d6f7c');c.fillStyle=g;c.fillRect(20,106,360,44);c.strokeStyle='#555';c.lineWidth=1;c.strokeRect(20,106,360,44);}
+  if(K.obj==='cleat'){c.beginPath();c.moveTo(186,24);c.lineTo(214,24);c.quadraticCurveTo(222,24,222,34);c.lineTo(228,152);c.lineTo(222,268);c.quadraticCurveTo(222,278,214,278);c.lineTo(186,278);c.quadraticCurveTo(178,278,178,268);c.lineTo(172,152);c.lineTo(178,34);c.quadraticCurveTo(178,24,186,24);c.closePath();c.fillStyle='#c6c9d3';c.fill();c.strokeStyle='#444';c.lineWidth=1.5;c.stroke();for(const y of [110,192]){c.fillStyle='#2a2c33';c.beginPath();c.arc(200,y,11,0,7);c.fill();}}
+  for(let i=0;i<n;i++)if(!S[i].back)seg(i);
+  K.X.forEach(x=>{if(x.under&&x.j<n)for(let i=Math.max(0,x.i-6);i<=Math.min(x.i+6,n-1);i++)if(!S[i].back)seg(i);});
+  const e=S[n],p=S[n-1],a=Math.atan2(e.y-p.y,e.x-p.x);c.save();c.translate(e.x,e.y);c.rotate(a);c.fillStyle='#10182c';if(!e.back)c.fillRect(-3,-6,8,12);c.restore();
+  return e;}
+function knotDemo(id){return {type:'draw',world:[400,300],plain:true,draw(c,t,step){const K=buildKnot(KNOTS[id]),N=K.S.length-1,T=t%(N/22+3);const n=Math.min(N,Math.max(6,T*22));drawRope(c,K,n);
+  let s=0;K.stepAt.forEach((k,i)=>{if(n/KN>=k-.01||n>=N&&i===K.stepAt.length-1)s=i;});step(s);txt(c,'Firme',K.P[0][0]+(id==='asdeguia'?-32:30),clamp(K.P[0][1],12,286),{s:11,c:'#5b6272'});}};}
+
+/* ---------- Kite: ventana de viento vista desde atrás del navegante ---------- */
+const WR=178,WC=[200,318];               // radio y centro de la ventana en el dibujo
+const reloj=t=>{const h=Math.round((t/30)*2)/2;let v=12+h;if(v>12)v-=12;const e=Math.floor(v),m=v%1?':30':'';return (e===0?12:e)+m;};
+class Kite{
+  constructor(){this.reset();}
+  reset(){this.x=0;this.y=WR;this.h=0;this.pw=0;this.down=false;}
+  get r(){return Math.hypot(this.x,this.y);}
+  get th(){return deg(Math.atan2(this.x,this.y));}   // 0 = las 12, 90 = las 3, -90 = las 9
+  get depth(){return clamp(1-this.r/WR,0,1);}
+  step(dt,turn,out){const d=this.depth,V=(42+100*Math.min(1,d*2.4))*(out?.6:1);
+    this.h=wrap(this.h+turn*(115+75*Math.min(1,d*3))*dt);
+    // ayuda para principiantes: cerca del agua el kite tiende a levantar la proa
+    if(this.y<62&&Math.abs(this.h)>55)this.h-=Math.sign(this.h)*Math.min(110,(62-this.y)*4)*dt;
+    this.x+=Math.sin(rad(this.h))*V*dt;this.y+=Math.cos(rad(this.h))*V*dt;
+    const r=this.r;if(r>WR){this.x*=WR/r;this.y*=WR/r;}
+    const p=clamp(d*3.4,0,1)*(out?.3:1);this.pw+=(p-this.pw)*Math.min(1,dt*7);
+    if(this.y<7){this.down=true;this.y=7;this.pw=0;}
+  }
+}
+function drawKiteShape(c,x,y,h,k=1,col){col=col||'#e2001a';c.save();c.translate(x,y);c.rotate(rad(h));c.scale(k,k);
+  c.beginPath();c.moveTo(-24,11);c.quadraticCurveTo(-20,-13,0,-14);c.quadraticCurveTo(20,-13,24,11);c.quadraticCurveTo(12,0,0,0);c.quadraticCurveTo(-12,0,-24,11);c.closePath();c.fillStyle=col;c.fill();c.strokeStyle='#5a0010';c.lineWidth=1;c.stroke();
+  c.strokeStyle='#fff';c.lineWidth=2.4;c.beginPath();c.moveTo(-23,8);c.quadraticCurveTo(-19,-11,0,-12);c.quadraticCurveTo(19,-11,23,8);c.stroke();c.restore();}
+function drawWindow(c,o={}){const [X,Y]=WC;
+  const g=c.createLinearGradient(0,0,0,Y);g.addColorStop(0,'#cfe2f5');g.addColorStop(1,'#f2f7fc');c.fillStyle=g;c.fillRect(-900,-900,2200,900+Y);
+  c.fillStyle='#bfd9e6';c.fillRect(-900,Y,2200,900);
+  c.save();c.beginPath();c.arc(X,Y,WR,Math.PI,0);c.closePath();c.clip();
+  c.fillStyle='rgba(255,226,120,.45)';c.fillRect(0,0,400,Y);
+  const p=c.createRadialGradient(X,Y-55,10,X,Y-55,112);p.addColorStop(0,'rgba(200,20,30,.62)');p.addColorStop(.6,'rgba(214,50,40,.4)');p.addColorStop(1,'rgba(230,90,60,0)');c.fillStyle=p;c.fillRect(0,0,400,Y);c.restore();
+  c.strokeStyle='#5fbf3a';c.lineWidth=8;c.lineCap='butt';c.beginPath();c.arc(X,Y,WR,Math.PI,0);c.stroke();
+  for(let i=-3;i<=3;i++){const a=rad(i*30-90),n=i<0?12+i:i||12;txt(c,n,X+Math.cos(a)*(WR+15)*(Math.abs(i)===3?.98:1),Y+Math.sin(a)*(WR+15)-(Math.abs(i)===3?8:0),{s:13,c:'#1d3b6b'});}
+  if(o.labels){txt(c,'ZONA NEUTRA',X,Y-WR+20,{s:10,c:'#2c7a12'});txt(c,'ZONA DE POTENCIA',X,Y-58,{s:11,c:'#8f0010'});txt(c,'ZONA',X-122,Y-52,{s:10,c:'#806000'});txt(c,'INTERMEDIA',X-122,Y-40,{s:10,c:'#806000'});txt(c,'ZONA',X+122,Y-52,{s:10,c:'#806000'});txt(c,'INTERMEDIA',X+122,Y-40,{s:10,c:'#806000'});}
+}
+function drawPilot(c,mode,lean,off){const [X,Y]=WC;c.save();c.translate(X,Y+(mode==='water'?22:14));c.rotate(rad(lean||0));
+  if(mode==='water'){c.fillStyle='#1f4fa0';c.beginPath();c.ellipse(0,0,13,8,0,0,7);c.fill();c.fillStyle='#e2001a';c.beginPath();c.arc(0,-11,7,0,7);c.fill();}
+  else{const b=mode==='board';line(c,[[-4,2],[-7,22]],'#2a3350',5);line(c,[[4,2],[7,22]],'#2a3350',5);line(c,[[0,-18],[0,2]],'#1f4fa0',12);line(c,[[-4,-18],[-9,-28]],'#e6b48a',4);line(c,[[4,-18],[9,-28]],'#e6b48a',4);c.fillStyle='#e2001a';c.beginPath();c.arc(0,-29,6.5,0,7);c.fill();
+    if(b){c.fillStyle='#ffb000';c.strokeStyle='#7a5200';c.lineWidth=1;c.beginPath();c.ellipse(0,25,27,4.5,0,0,7);c.fill();c.stroke();}}
+  c.restore();}
+/* el viento entra desde atrás del navegante hacia el fondo del dibujo */
+function drawViento(c){poly(c,[[52,368],[52,350],[40,350],[66,330],[92,350],[80,350],[80,368]],'#2b2f9e');txt(c,'VIENTO',66,357,{s:7,c:'#fff'});}
+function drawKiteLines(c,k,col,mode){const x=WC[0]+k.x,y=WC[1]-k.y,h=rad(k.h),bx=WC[0],by=WC[1]+(mode==='water'?2:-16);const L=(s)=>[x+Math.cos(h)*s*21-Math.sin(h)*-7,y+Math.sin(h)*s*21+Math.cos(h)*7];
+  line(c,[[bx-10,by],L(-1)],'rgba(40,50,80,.55)',1);line(c,[[bx+10,by],L(1)],'rgba(40,50,80,.55)',1);line(c,[[bx-13,by],[bx+13,by]],'#222',3);
+  drawKiteShape(c,x,y,k.h,1,col);}
+const target=(c,th,r,lab,on)=>{const x=WC[0]+Math.sin(rad(th))*r,y=WC[1]-Math.cos(rad(th))*r;c.save();c.setLineDash([5,4]);c.lineDashOffset=-NOW*10;c.strokeStyle=on?'#1c9a3c':'#0b6fd3';c.lineWidth=3;c.beginPath();c.arc(x,y,27,0,7);c.stroke();c.restore();if(lab)txt(c,lab,x,y+38,{s:11,c:'#0b3f7a'});};
+function kiteDemo(kind){return {type:'draw',world:[400,372],bg:'kite',draw(c,t,step){
+  let k,m='stand',s=0,ln=0;const at=(th,r,h)=>({x:Math.sin(rad(th))*r,y:Math.cos(rad(th))*r,h});
+  if(kind==='borde'){const T=t%14,q=T/14;s=Math.min(3,Math.floor(q*4));const th=[0,-60,0,60][s]+([-60,60,60,-60][s])*clamp((q*4-s)*1.3,0,1);k=at(th,WR,th);}
+  else if(kind==='ochos'){const T=t*1.5,x=Math.sin(T)*72,y=108-Math.sin(2*T)*-24+18,dx=Math.cos(T)*72,dy=Math.cos(2*T)*48;k={x,y,h:deg(Math.atan2(dx,dy))};s=Math.floor(t/3.4)%4;m='stand';}
+  else{const T=t%12;if(T<2){k=at(kind==='tabla'?-8:0,WR,-4);s=T<1?0:1;}else if(T<10){const u=T-2,ph=u*2.1;const x=82+Math.sin(ph*.5)*10,y=96+Math.cos(ph)*46;const dy=-Math.sin(ph);k={x:Math.min(x,u*110),y,h:90-dy*52};s=u<1?2:u<5?3:4;ln=10;}else{k=at(0,WR,0);s=5;}
+    m=kind==='tabla'&&T>2.8&&T<11?'board':'water';}
+  drawWindow(c,{labels:kind==='borde'});if(m!=='stand'){for(let i=0;i<9;i++){const x=((i*57-(s>1?t*70:0))%513+513)%513-50;line(c,[[x,334+i%3*11],[x+18,334+i%3*11]],'rgba(255,255,255,.8)',2);}}
+  drawPilot(c,m,ln);drawKiteLines(c,k,null,m);drawViento(c);step(s);}};}
+
+const KP={
+ventana:{obj:'Llevá el kite despacio por el borde: tocá cada círculo y mantenelo ahí un momento.',
+  T:[0,-60,0,60,0,-30,30,0],init(s){s.i=0;s.hold=0;},
+  objective(s){return `<span>Llevá el kite a las <b>${reloj(this.T[Math.min(s.i,7)])}</b> por el borde de la ventana y sostenelo. (${Math.min(s.i+1,8)}/8)</span>`;},
+  extra(c,s){if(s.i<8)target(c,this.T[s.i],WR,'',s.hold>0);},
+  update(s,dt){const k=s.k,ok=Math.abs(k.th-this.T[s.i])<9&&k.depth<.14;if(ok){s.hold+=dt;if(s.hold>1){s.hold=0;s.i++;toast('¡Bien!');}}else s.hold=0;
+    if(s.i>=8)return {stars:s.crash===0&&s.t<60?3:s.crash<=1?2:1,title:'¡Dominás el borde!',lines:['Tiempo: '+s.t.toFixed(0)+' s','Caídas del kite: '+s.crash]};},
+  hint(s){const k=s.k;return k.depth>.2?'Se metió en la zona de potencia: girá la proa del kite hacia afuera.':'Para frenarlo, apuntá la proa del kite hacia afuera de la ventana.';}},
+ochos:{init(s){s.i=0;s.sum=0;s.n=0;},T:[36,-36],
+  objective(s){return `<span>Dibujá ochos: tocá un círculo y después el otro, sin que el kite caiga. Pasadas: <b>${s.i}/10</b></span>`;},
+  extra(c,s){target(c,this.T[s.i%2],118,'',true);},
+  update(s,dt){const k=s.k,a=rad(this.T[s.i%2]);s.sum+=k.pw*dt;s.n+=dt;if(Math.hypot(k.x-Math.sin(a)*118,k.y-Math.cos(a)*118)<34){s.i++;if(s.i%4===0)toast('Sentí cómo tira al bajar');}
+    if(s.i>=10)return {stars:s.crash===0&&s.t<42?3:s.crash<=1?2:1,title:'¡Ochos completos!',lines:['Tiempo: '+s.t.toFixed(0)+' s','Potencia media: '+Math.round(100*s.sum/s.n)+'%','Caídas del kite: '+s.crash]};},
+  hint(s){return s.k.pw>.7?'Mucha potencia: el kite va por el centro bajo. Subilo.':'Dale siempre la vuelta hacia arriba antes de que baje demasiado.';}},
+drag:{water:true,goal:60,init(s){s.u=0;s.dist=0;s.wrong=0;s.hold=0;s.done2=false;},
+  objective(s){return s.dist<this.goal?`<span>Avanzá hacia la <b>derecha</b> usando solo la mitad derecha de la ventana, con el kite subiendo y bajando. <b>${Math.max(0,s.dist).toFixed(0)}/60 m</b></span>`:'<span>¡Llegaste! Ahora <b>pará</b>: subí el kite a las 12 y sostenelo.</span>';},
+  update(s,dt){const k=s.k;s.u+=(k.pw*clamp(k.x/70,-1,1)*9-s.u*.9)*dt;s.dist+=s.u*dt;if(k.x<-25&&k.pw>.25)s.wrong+=dt;
+    if(s.dist>=this.goal){if(Math.abs(k.th)<13&&k.depth<.12){s.hold+=dt;if(s.hold>1)return {stars:s.crash===0&&s.wrong<1.5&&s.t<45?3:s.crash<=1?2:1,title:'¡Arrastre completado!',lines:['Tiempo: '+s.t.toFixed(0)+' s','Tiempo del lado equivocado: '+s.wrong.toFixed(1)+' s','Caídas del kite: '+s.crash]};}else s.hold=0;}},
+  hint(s){const k=s.k;return k.x<-15?'El kite está a la izquierda y te frena: llevalo a la derecha.':k.pw<.2?'Sin potencia: bajá el kite por la derecha y volvé a subirlo.':'Bien: onda hacia arriba y hacia abajo, entre la 1 y las 3.';}},
+tabla:{water:true,init(s){s.u=0;s.ph=0;s.hold=0;s.ride=0;s.falls=0;s.low=0;s.dist=0;},
+  objective(s){return '<span>'+['<b>1.</b> Tabla en los pies: sostené el kite a las <b>12</b>.','<b>2.</b> Vas a salir a la derecha: llevá el kite apenas a la izquierda, a las <b>11:30</b>.','<b>3.</b> ¡Ahora! <b>Zambullí</b> el kite hacia la derecha para levantarte.',`<b>4.</b> Navegá: el kite sube y baja a la derecha. <b>${s.ride.toFixed(0)}/12 s</b>`,'<b>5.</b> Para terminar, subí el kite despacio a las <b>12</b>.'][s.ph]+'</span>';},
+  extra(c,s){if(s.ph===0||s.ph===4)target(c,0,WR,'',s.hold>0);if(s.ph===1)target(c,-15,WR,'',true);if(s.ph===2)arrow(c,WC[0]+30,WC[1]-160,WC[0]+92,WC[1]-92,'#1c9a3c',5);},
+  update(s,dt){const k=s.k;s.u+=(k.pw*clamp(k.x/70,-1,1)*9-s.u*(s.ph>=3?.4:.9))*dt;if(s.u<0)s.u=0;s.dist+=s.u*dt;s.mode=s.ph>=3?'board':'water';
+    const fall=m=>{s.falls++;s.ph=0;s.hold=0;s.ride=0;s.low=0;s.u=0;toast(m);};
+    if(s.ph===0){if(Math.abs(k.th)<10&&k.depth<.12){s.hold+=dt;if(s.hold>.8){s.ph=1;s.hold=0;}}else s.hold=0;}
+    else if(s.ph===1){if(k.th<-8&&k.th>-32&&k.depth<.2)s.ph=2;}
+    else if(s.ph===2){if(k.x>0&&s.u>2.2){s.ph=3;toast('¡Arriba! Ya estás sobre la tabla');}else if(k.th<-45){s.ph=0;toast('Se fue muy a la izquierda. Volvé a las 12.');}}
+    else if(s.ph===3){s.ride+=dt;if(s.u<1.3){s.low+=dt;if(s.low>2.5)fall('Sin potencia te hundiste. Probá de nuevo.');}else s.low=0;if(s.ride>=12){s.ph=4;s.hold=0;}}
+    else if(Math.abs(k.th)<13&&k.depth<.12){s.hold+=dt;if(s.hold>.7)return {stars:s.falls+s.crash===0?3:s.falls+s.crash<=2?2:1,title:'¡Primera navegada!',lines:['Intentos fallidos: '+(s.falls+s.crash),'Distancia: '+s.dist.toFixed(0)+' m']};}else s.hold=0;},
+  onCrash(s){if(s.ph){s.ph=0;s.u=0;s.ride=0;s.hold=0;}},
+  hint(s){return ['Paciencia: primero el kite quieto arriba.','Apenas un toque a la izquierda.','Girá con decisión: el tirón fuerte te saca del agua.',s.u<2.4?'Estás perdiendo velocidad: bajá el kite.':'Buena velocidad. Seguí con la onda.','El kite arriba deja de tirar y te sentás en el agua.'][s.ph];}}
+};
+
+/* ---------- Figuras para los cuestionarios ---------- */
+function sea(c,f){c.fillStyle='#dbe8f3';c.fillRect(0,0,400,250);const A=[1,2,4,8,13,19,26][f],L=[30,36,46,66,90,115,140][f];
+  for(let r=0;r<4;r++){const y0=120+r*36;c.beginPath();c.moveTo(0,250);for(let x=0;x<=400;x+=4)c.lineTo(x,y0+Math.sin(x/L*6.28+NOW*(1+f*.25)+r*2)*A*(.6+r*.15));c.lineTo(400,250);c.closePath();c.fillStyle=['#a9c9df','#8db6d2','#6f9fc2','#5489b0'][r];c.fill();
+    if(f>=3)for(let k=-1;k<8;k++){const x=((k+.25-(NOW*(1+f*.25)+r*2)/6.28)%8+8)%8*L-L*.0;if(x<400&&((k*7+r*3)%6+6)%6<f-1.5){const y=y0-A*(.6+r*.15)-1;line(c,[[x-6-f,y+2],[x,y],[x+6+f*1.5,y+3]],'#fff',2+f*.4);}}}}
+const puff=(c,L,col)=>{c.fillStyle=col;L.forEach(p=>{c.beginPath();c.arc(p[0],p[1],p[2],0,7);c.fill();});};
+const FIG={
+ sea3:c=>sea(c,3),sea6:c=>sea(c,6),
+ anvil(c){c.fillStyle='#b9cbdc';c.fillRect(0,0,400,250);c.fillStyle='#6f8ea8';c.fillRect(0,205,400,45);poly(c,[[95,40],[330,32],[300,62],[255,70],[262,165],[150,165],[165,72],[120,62]],'#6d7484');puff(c,[[165,90,26],[250,95,28],[170,130,30],[245,135,34],[205,110,40],[205,150,36]],'#59606f');puff(c,[[130,50,14],[180,46,18],[240,46,20],[295,46,13]],'#7d8494');for(let i=0;i<16;i++)line(c,[[150+i*7.4,172],[142+i*7.4,202]],'rgba(60,70,95,.6)',1.6);line(c,[[214,160],[202,180],[214,180],[200,204]],'#ffd21f',4);},
+ cirrus(c){c.fillStyle='#8fbfe8';c.fillRect(0,0,400,250);c.fillStyle='#6f8ea8';c.fillRect(0,205,400,45);for(let i=0;i<9;i++){const x=25+i*40,y=50+(i*37)%70;c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2.2;for(let k=0;k<4;k++){c.beginPath();c.moveTo(x,y+k*5);c.quadraticCurveTo(x+30,y+k*5-12,x+62,y+k*3-24);c.stroke();}}},
+ isobaras(c){c.fillStyle='#fff';c.fillRect(0,0,400,250);for(let i=0;i<6;i++){c.strokeStyle='#4a5a90';c.lineWidth=1.5;c.beginPath();c.ellipse(110,125,18+i*13,14+i*13,0,0,7);c.stroke();}for(let i=0;i<3;i++){c.beginPath();c.ellipse(300,125,26+i*28,22+i*30,0,0,7);c.stroke();}txt(c,'1',110,125,{s:18,c:'#e2001a'});txt(c,'2',300,125,{s:18,c:'#0b6fd3'});},
+ baja(c){c.fillStyle='#fff';c.fillRect(0,0,400,250);for(const r of [35,62,90]){c.strokeStyle='#9aa7cc';c.lineWidth=1.5;c.beginPath();c.arc(200,125,r,0,7);c.stroke();}txt(c,'B',200,125,{s:30,c:'#e2001a'});txt(c,'Hemisferio sur',200,18,{s:13,c:'#3a4a80'});txt(c,'¿?',312,60,{s:22,c:'#2b2f9e'});},
+ brisa(c){c.fillStyle='#cfe6f8';c.fillRect(0,0,400,250);poly(c,[[0,250],[0,190],[185,190],[200,205],[200,250]],'#d8bd84');c.fillStyle='#6fa3c8';c.fillRect(200,205,200,45);puff(c,[[70,60,15],[90,52,19],[112,60,15]],'#fff');c.fillStyle='#ffc928';c.beginPath();c.arc(345,42,20,0,7);c.fill();arrow(c,80,175,80,95,'#e2001a',4);txt(c,'aire caliente',80,184,{s:11});txt(c,'TIERRA',80,222,{s:12});txt(c,'MAR',300,230,{s:12,c:'#fff'});},
+ terral(c){c.fillStyle='#e0c890';c.fillRect(0,0,400,90);c.fillStyle='#9cc6dc';c.fillRect(0,90,400,160);txt(c,'PLAYA',60,40,{s:13});const o=(NOW*25)%30;for(const x of [120,200,280])arrow(c,x,60+o,x,105+o,'#2b2f9e',5);txt(c,'MAR ABIERTO',200,225,{s:13,c:'#174a66'});},
+ sombra(c){c.fillStyle='#e3eff9';c.fillRect(0,0,400,250);c.fillStyle='#d8bd84';c.fillRect(0,200,400,50);c.fillStyle='#8a5b33';c.fillRect(66,150,8,50);puff(c,[[70,120,26],[54,138,20],[88,138,20]],'#3f8a48');arrow(c,6,110,34,110);for(let i=0;i<7;i++){const x=115+i*36;c.strokeStyle='rgba(180,60,30,'+(1-i*.13)+')';c.lineWidth=2;c.beginPath();c.arc(x,160,11,NOW*2+i,NOW*2+i+4.6);c.stroke();}arrow(c,110,222,365,222,'#555',2);txt(c,'¿hasta dónde?',238,238,{s:12});},
+ despeje(c){c.fillStyle='#ecdcb4';c.fillRect(0,0,400,250);c.fillStyle='#8c8f9b';c.fillRect(300,60,60,130);txt(c,'EDIFICIO',330,125,{s:10,c:'#fff'});c.fillStyle='#e2001a';c.beginPath();c.arc(90,125,7,0,7);c.fill();line(c,[[90,125],[170,95]],'#555',1);drawKiteShape(c,176,92,70,.8);arrow(c,120,200,280,200,'#555',2);txt(c,'¿qué distancia?',200,216,{s:12});},
+ senal(k){return c=>{c.fillStyle='#dcebf5';c.fillRect(0,0,400,150);c.fillStyle='#ecdcb4';c.fillRect(0,150,400,100);const B='#1f4fa0',S='#e6b48a';line(c,[[190,165],[184,225]],'#2a3350',12);line(c,[[210,165],[216,225]],'#2a3350',12);line(c,[[200,102],[200,160]],B,34);c.fillStyle=S;c.beginPath();c.arc(200,62,19,0,7);c.fill();
+   const arm=(P)=>{line(c,P,B,10);const e=P[P.length-1];c.fillStyle=S;c.beginPath();c.arc(e[0],e[1],8,0,7);c.fill();};const w=Math.sin(NOW*5)*5;
+   if(k==='ok'){arm([[184,96],[172,140]]);arm([[216,96],[250,118],[274,92]]);line(c,[[274,90],[274,72]],S,7);}
+   if(k==='espera'){arm([[184,96],[172,140]]);arm([[216,96],[258,100],[266,62]]);c.fillStyle=S;c.fillRect(256,34,20,26);for(let i=0;i<4;i++)line(c,[[258+i*5.4,36],[258+i*5.4,24]],S,4);}
+   if(k==='bajar'){arm([[184,96],[172,140]]);arm([[216,96],[252,70],[212,36+w]]);}
+   if(k==='sos'){arm([[184,96],[172,52],[226+w,16]]);arm([[216,96],[228,52],[174-w,16]]);}
+   if(k==='doce'){arm([[184,96],[166,50],[196,18]]);arm([[216,96],[234,50],[204,18]]);line(c,[[196,16],[200,4],[204,16]],S,6);}
+   if(k==='soltar'){arm([[184,96],[176,128],[172-Math.abs(w)*2,142]]);arm([[216,96],[224,128],[228+Math.abs(w)*2,142]]);arrow(c,150,142,120,142,'#e2001a',3);arrow(c,250,142,280,142,'#e2001a',3);}
+ };},
+ kites(L,o={}){return (c,t)=>{c.fillStyle=WATER;c.fillRect(0,0,400,250);drawWaves(c,0,0,400,250);if(o.beach){c.fillStyle='#ecdcb4';c.fillRect(0,0,66,250);txt(c,'PLAYA',33,236,{s:12,c:'#7a6330'});}
+   const tt=Math.min(t,2.2);L.forEach(k=>{const v=k.still?0:k.s,x=k.x+Math.sin(rad(k.h))*v*tt,y=k.y-Math.cos(rad(k.h))*v*tt,col=k.l==='A'?'#d0001a':'#0a5aad',d=k.dir||1,len=k.up?34:64;
+     const kx=x+d*(k.up?18:46),ky=y+len*.8;if(!k.down){line(c,[[x,y],[kx-7,ky]],'rgba(40,50,80,.5)',1);line(c,[[x,y],[kx+7,ky]],'rgba(40,50,80,.5)',1);drawKiteShape(c,kx,ky,k.up?180:180-d*50,.72,col);}else{drawKiteShape(c,x+34,y+30,150,.72,'#8b93a5');}
+     c.save();c.translate(x,y);c.rotate(rad(k.h));c.fillStyle='#ffb000';c.beginPath();c.ellipse(0,0,4,14,0,0,7);c.fill();c.restore();c.fillStyle=col;c.beginPath();c.arc(x,y,6,0,7);c.fill();txt(c,k.l,x-d*4,y-20,{s:15,c:col});});
+   drawWind(c,372,4,.7);};}
+};
+const O=(...a)=>a.map((t,i)=>[String(i),t]);
+const AB=[['A','Navegante A (rojo)'],['B','Navegante B (azul)']];
+
+/* ---------- Módulos nuevos ---------- */
+MODULES.push(
+{id:'partes',cap:3,title:'Las partes del barco',desc:'Reconocé el aparejo y los controles.',
+ intro:'Antes de armar el barco hay que saber cómo se llama cada cosa: a bordo las indicaciones son cortas y todos tienen que entender lo mismo.',
+ steps:['<b>Palos:</b> el mástil, vertical, y la botavara, horizontal, unida a él.','<b>Velas:</b> la mayor, detrás del mástil, y el foque, adelante. Muchos barcos de una sola persona llevan solo la mayor.','<b>Cables fijos:</b> el estay de proa y los obenques sostienen el mástil.','<b>Cabos de control:</b> las drizas izan las velas, las escotas las abren y cierran, y la contra tira de la botavara hacia abajo.','<b>Bajo el agua:</b> la orza evita que el barco se vaya de costado. El timón, movido con la caña, lo hace girar.'],
+ tips:['Tocá cada parte en un barco real y decí su nombre en voz alta.','Los colores de los cabos cambian de un barco a otro: aprendé la función, no el color.'],
+ demo:{type:'draw',world:[400,400],plain:true,draw:drawPartsDemo},kind:'parts'},
+{id:'aparejar',cap:3,title:'Aparejar y botar',desc:'Del barco en tierra al barco en el agua.',
+ intro:'Un barco aparejado de cara al viento es un barco tranquilo. Si la vela toma viento en tierra, puede volcarlo o golpear a alguien.',
+ steps:['Poné el barco sobre el trailer con la <b>proa al viento</b>.','Enganchá el <b>foque</b> en la proa, unilo a su driza y pasá las escotas. Cerrá cada punta con un <b>nudo en ocho</b>.','<b>Izá el foque</b> y asegurá la driza.','Con el barco todavía proa al viento, <b>izá la mayor</b> por la ranura del mástil.','Conectá la botavara y la escota de la mayor. Dejá la <b>contra floja</b> para que la vela no tome fuerza.','Colocá timón y caña, dejá la orza a mano y revisá los <b>tapones</b>.','<b>Entrá al agua</b> hasta que el barco flote, con una persona sosteniendo la proa al viento.','La otra persona <b>retira el trailer</b> por encima de la línea de marea alta. Ya pueden embarcar.'],
+ tips:['Si una vela no sube, no la fuerces: mirá si la driza está torcida.','Revisá la dirección del viento durante todo el armado, porque puede cambiar.','Antes de salir: chaleco, ropa para el clima, agua, protector solar, achicador, cabo de proa y navaja.'],
+ orden:{q:'Tenés el barco en tierra. <b>Tocá los pasos en orden</b> para aparejarlo y ponerlo en el agua.',ok:'¡Barco en el agua!'},kind:'order'},
+{id:'clima',cap:3,title:'Leer el tiempo',desc:'Viento, nubes y la decisión de salir o no.',
+ intro:'La primera maniobra se hace en tierra: mirar el pronóstico y el cielo, y decidir si las condiciones son para tu nivel.',
+ steps:['<b>Mirá el pronóstico:</b> fuerza y dirección del viento, evolución y marea.','<b>Compará con lo que ves:</b> banderas, otros barcos y el aspecto del agua.','<b>Usá la escala Beaufort:</b> fuerza 3 son 7 a 10 nudos y algunas crestas. Fuerza 4, 11 a 16 nudos y crestas frecuentes. Fuerza 6, 22 a 27 nudos y olas grandes con espuma.','<b>Leé las nubes:</b> cúmulos blancos y sueltos suelen indicar buen tiempo. Los cirros en forma de plumas avisan que se acerca un frente.','<b>Nube oscura con forma de yunque:</b> tormenta, ráfagas y rayos. No se sale, y si estás en el agua, volvé.'],
+ tips:['En el mapa, isobaras más juntas significan más viento.','En el hemisferio sur, la baja presión gira en sentido horario y la alta en sentido antihorario.','La brisa de mar sopla hacia tierra en las tardes de sol.'],
+ key:'El viento que sopla desde la tierra engaña: cerca de la orilla parece calmo, pero aumenta mar adentro y te aleja de la costa.',
+ demo:{type:'draw',world:[400,250],plain:true,draw(c,t,step){const F=[1,2,3,4,5,6],i=Math.floor(t/3)%6,f=F[i];sea(c,f);txt(c,'Fuerza '+f,12,22,{a:'left',s:18,c:'#1b2a6b'});txt(c,['1 a 3','4 a 6','7 a 10','11 a 16','17 a 21','22 a 27'][i]+' nudos',12,44,{a:'left',s:14,b:0});step(2);}},kind:'quiz',
+ quiz:[
+ {fig:FIG.sea3,q:'Olas chicas y algunas crestas que empiezan a romper. El anemómetro marca 9 nudos. ¿Qué fuerza es?',opts:O('Fuerza 1','Fuerza 3','Fuerza 6'),ans:'1',exp:'De 7 a 10 nudos es <b>fuerza 3</b>, brisa suave.'},
+ {fig:FIG.anvil,q:'Estás navegando y aparece esta nube. ¿Qué hacés?',opts:O('Sigo: está lejos','Vuelvo a la costa ya','Espero a ver si llueve'),ans:'1',exp:'La forma de yunque es de un <b>cumulonimbo</b>: trae ráfagas fuertes e impredecibles, granizo y rayos.'},
+ {fig:FIG.cirrus,q:'Cielo celeste con nubes altas en forma de plumas. ¿Qué anuncian?',opts:O('Un frente que se acerca','Calma por varios días','Niebla inmediata'),ans:'0',exp:'Son <b>cirros</b>. Suelen anticipar un frente y tiempo cambiante en las próximas 24 horas.'},
+ {fig:FIG.isobaras,q:'¿En qué zona del mapa esperás más viento?',opts:O('En la 1','En la 2','En las dos igual'),ans:'0',exp:'En la <b>1</b> las isobaras están más juntas, y eso indica viento más fuerte.'},
+ {fig:FIG.baja,q:'En el hemisferio sur, ¿cómo gira el viento alrededor de una baja presión?',opts:O('En sentido horario','En sentido antihorario'),ans:'0',exp:'En el sur las bajas giran en <b>sentido horario</b>. En el norte, al revés.'},
+ {fig:FIG.brisa,q:'Tarde de sol y tierra caliente. ¿Hacia dónde sopla la brisa de mar?',opts:O('Del mar a la tierra','De la tierra al mar'),ans:'0',exp:'El aire caliente sube sobre la tierra y el aire fresco <b>entra desde el mar</b>.'},
+ {fig:FIG.terral,q:'Sos principiante y el viento sopla desde la playa hacia mar abierto. ¿Salís?',opts:O('Sí, el agua está planchada','No, puede alejarme de la costa'),ans:'1',exp:'Con viento <b>de tierra</b>, el agua está calma en la orilla pero el viento aumenta afuera, y volver exige ceñir.'}]},
+
+{id:'ocho',cap:4,title:'Nudo en ocho',desc:'El tope al final de las escotas.',
+ intro:'Es un nudo de tope: evita que un cabo se escape por un motón o un guiacabos.',
+ steps:['Con la <b>punta</b>, el extremo libre, empezá a formar un lazo.','Cruzá la punta <b>por delante</b> del firme, que es la parte fija del cabo.','Rodeá el firme <b>por detrás</b>.','Volvé hacia el lazo de arriba y entrá <b>por delante</b>.','Sacá la punta <b>por detrás</b> del otro lado y ajustá.'],
+ tips:['Terminado, tiene que verse como un 8.','Dejá una punta de al menos un palmo.'],kind:'knot'},
+{id:'asdeguia',cap:4,title:'As de guía',desc:'Un lazo firme que no se corre.',
+ intro:'Forma un lazo que no se cierra aunque tire mucho, y después se desarma con facilidad. Se usa para unir una escota al puño de la vela o asegurar el achicador.',
+ steps:['Formá un <b>lazo chico</b>: la punta cruza por delante del firme.','Dejá suficiente cabo para el <b>lazo grande</b>.','Subí la punta por <b>adentro del lazo chico</b>, desde atrás.','Pasala <b>por detrás del firme</b>.','Bajá otra vez <b>hacia el lazo chico</b>, por delante.','Salí por detrás y ajustá tirando de la punta y del firme.'],
+ tips:['La historia de siempre: la serpiente sale del pozo, da la vuelta al árbol y vuelve al pozo.','La punta tiene que quedar del lado de adentro del lazo grande.'],kind:'knot'},
+{id:'ballestrinque',cap:4,title:'Ballestrinque',desc:'Amarre rápido y temporal a un palo.',
+ intro:'Se hace y se suelta en segundos. Sirve para colgar defensas o amarrar algo por poco tiempo a un palo o una baranda.',
+ steps:['Subí la punta <b>por delante</b> del palo y pasala por arriba.','Bajala <b>por detrás</b>.','Cruzá en diagonal <b>sobre el firme</b>.','Dá la segunda vuelta <b>por detrás</b> del palo.','Pasá la punta <b>por debajo de la diagonal</b>.','Ajustá las dos vueltas juntas.'],
+ tips:['Puede correrse si el tiro cambia de dirección: no lo uses para dejar el barco solo.','Para un amarre más seguro, usá vuelta redonda y dos cotes.'],kind:'knot'},
+{id:'cornamusa',cap:4,title:'Tomar vuelta en la cornamusa',desc:'Asegurar una driza o un cabo de amarre.',
+ intro:'La cornamusa es la pieza con dos cuernos donde se asegura un cabo. La regla para recordar es O, X, O: una vuelta, un cruce y una vuelta que traba.',
+ steps:['Llevá el cabo al <b>extremo más lejano</b> de la cornamusa.','<b>O:</b> una vuelta completa por la base.','<b>X:</b> cruzá en diagonal por delante.','Volvé en la <b>otra diagonal</b> y completá el ocho.','<b>O:</b> pasá por detrás del cuerno de arriba.','Trabá: la punta queda <b>por debajo de la última diagonal</b>.'],
+ tips:['La primera vuelta por la base es la que aguanta la carga.','Muchas vueltas no lo hacen más seguro, solo más lento de soltar.'],kind:'knot'},
+{id:'cualnudo',cap:4,title:'¿Qué nudo uso?',desc:'Elegí el nudo para cada situación.',
+ intro:'Saber hacer un nudo es la mitad del trabajo. La otra mitad es elegir el correcto.',
+ steps:['<b>Ocho:</b> tope en la punta de una escota.','<b>As de guía:</b> lazo que no se corre.','<b>Vuelta redonda y dos cotes:</b> amarre seguro a un poste o una argolla.','<b>Ballestrinque:</b> amarre rápido y temporal.','<b>Nudo llano:</b> une dos cabos del mismo grosor.','<b>Vuelta de escota doble:</b> une dos cabos de distinto grosor.','<b>Rolling hitch:</b> agarra sobre otro cabo tenso y resiste en un solo sentido.'],
+ tips:['Llevá un pedazo de cabo en el bolsillo y practicá en los ratos libres.','Enjuagá los cabos con agua dulce para sacarles la sal y la arena.'],kind:'quiz',
+ quiz:[
+ {q:'La escota del foque se escapa por el guiacabos cada vez que flamea. ¿Qué hacés en la punta?',opts:O('Nudo en ocho','Nudo llano','Ballestrinque'),ans:'0',exp:'El <b>ocho</b> es el nudo de tope de las escotas.'},
+ {q:'Tenés que unir la escota al puño de la vela con un lazo que no se cierre.',opts:O('Ballestrinque','As de guía','Nudo en ocho'),ans:'1',exp:'El <b>as de guía</b> forma un lazo fijo.'},
+ {q:'Vas a colgar una defensa de la baranda por unos minutos.',opts:O('Vuelta de escota doble','Ballestrinque','Nudo llano'),ans:'1',exp:'El <b>ballestrinque</b> se hace y se suelta rápido.'},
+ {q:'Dejás el barco amarrado a una argolla del muelle.',opts:O('Vuelta redonda y dos cotes','Nudo en ocho','Nudo llano'),ans:'0',exp:'La <b>vuelta redonda y dos cotes</b> es un amarre seguro a un poste o una argolla.'},
+ {q:'Necesitás alargar un cabo fino uniéndolo a uno mucho más grueso.',opts:O('Nudo llano','Vuelta de escota doble','Ballestrinque'),ans:'1',exp:'Para distinto grosor, <b>vuelta de escota doble</b>. El llano solo sirve con cabos parecidos.'},
+ {q:'Tenés que asegurar la driza en una cornamusa. ¿Cuál es la regla?',opts:O('X, O, X','O, X, O','O, O, O'),ans:'1',exp:'<b>O, X, O:</b> vuelta por la base, cruce en ocho y vuelta que traba.'}]},
+
+{id:'sitio',cap:6,title:'Elegir el lugar y el viento',desc:'Peligros, entorno, gente y agua.',
+ intro:'Antes de inflar el kite, se revisa el lugar. Las líneas miden más de 20 metros, así que lo que pase con tu kite les puede pasar también a los demás.',
+ steps:['<b>Peligros:</b> buscá obstáculos fijos y mantenete a dos largos de línea, como mínimo.','<b>Entorno:</b> ¿la fuerza y la dirección del viento son buenas para ese lugar? ¿Hace demasiado frío o calor?','<b>Los demás:</b> bañistas, otros kites y público. Mirá si hay espacio y conocé las reglas de paso.','<b>Superficie:</b> profundidad, corrientes, olas y rocas tapadas. Lo ideal para aprender es agua plana, entre la rodilla y el pecho.','<b>Turbulencia:</b> detrás de un obstáculo el viento llega sucio hasta unas siete veces su altura.'],
+ tips:['El viento se acelera al subir una loma y al pasar entre dos obstáculos.','Al atardecer la brisa puede caer y girar para soplar desde la tierra.','Para aprender: casco, chaleco de flotación y arnés de tu talla.'],
+ key:'El kitesurf se aprende con un instructor en una escuela reconocida. Este juego ayuda a entender la teoría, pero no reemplaza las clases.',
+ demo:{type:'draw',world:[400,250],plain:true,draw(c,t,step){const i=Math.floor(t/4)%3;[FIG.despeje,FIG.terral,FIG.sombra][i](c,t);step([0,1,4][i]);}},kind:'quiz',
+ quiz:[
+ {fig:FIG.despeje,q:'¿A qué distancia mínima de un obstáculo fijo conviene estar?',opts:O('Un largo de línea','Dos largos de línea','Alcanza con no tocarlo'),ans:'1',exp:'Con <b>dos largos de línea</b> te queda margen si algo falla.'},
+ {fig:FIG.sombra,q:'Un árbol de 10 metros está del lado del viento. ¿Hasta dónde puede llegar el viento sucio?',opts:O('Unos 10 m','Unos 20 m','Unos 70 m'),ans:'2',exp:'La sombra de viento se extiende hasta <b>siete veces la altura</b> del obstáculo.'},
+ {fig:FIG.terral,q:'El viento sopla desde la playa hacia mar abierto y no hay bote de rescate. ¿Salís?',opts:O('Sí, el agua está plana','No'),ans:'1',exp:'Si algo falla, el viento <b>te lleva mar adentro</b>. Además suele ser racheado cerca de la orilla.'},
+ {q:'¿Cuál es el mejor lugar para una primera clase?',opts:O('Agua plana hasta la cintura','Olas medianas','Canal angosto con corriente'),ans:'0',exp:'Agua plana donde hacés pie, sin corriente y con viento estable.'},
+ {q:'Arriba del acantilado sopla mucho más que en la playa. ¿Por qué?',opts:O('Por la temperatura','El viento se comprime al subir','Por la altura del sol'),ans:'1',exp:'Es el efecto de <b>compresión</b>. Puede sorprenderte con mucho más viento del que esperabas.'},
+ {q:'Está atardeciendo y la brisa de mar empieza a caer. ¿Qué puede pasar?',opts:O('Que gire y sople desde la tierra','Que aumente toda la noche','Nada'),ans:'0',exp:'La <b>brisa de tierra</b> aparece cuando la tierra se enfría. Conviene salir del agua antes.'}]},
+{id:'ventana',cap:6,title:'La ventana de viento',desc:'Llevá el kite por el borde, de 9 a 3.',
+ intro:'De espaldas al viento, el kite solo puede volar dentro de un cuarto de esfera delante de vos: la ventana de viento. Se la nombra como un reloj: a la izquierda las 9, arriba las 12 y a la derecha las 3.',
+ steps:['<b>Las 12:</b> el kite queda quieto arriba. Es la posición de espera.','<b>Zona neutra:</b> por el borde el kite vuela lento y casi no tira.','<b>Zona intermedia:</b> más adentro tira de manera controlada.','<b>Zona de potencia:</b> en el centro y abajo la fuerza es máxima. Un principiante no pasa el kite por ahí.'],
+ tips:['Se dirige con la barra como un manubrio: tirás de un lado y el kite gira hacia ese lado.','Volá despacio: un movimiento, esperar, otro movimiento.'],
+ key:'En el juego, los botones giran la proa del kite. Para que se quede quieto en el borde, apuntala hacia afuera de la ventana.',
+ demo:kiteDemo('borde'),kind:'kite'},
+{id:'ochos',cap:6,title:'Generar potencia',desc:'Ochos dentro de la ventana.',
+ intro:'El kite tira más cuando se mueve y cuando entra en la ventana. El vuelo en ochos enseña a producir esa fuerza y a cortarla.',
+ steps:['Empezá con ochos chicos y altos, entre las 11 y la 1.','Agrandalos de a poco. Vas a sentir más tensión en las líneas.','Terminá cada curva <b>hacia arriba</b> antes de llegar al borde.','Para cortar la potencia, llevá el kite a las 12 y alejá la barra.'],
+ tips:['Hay un retraso entre mover la barra y sentir el tirón: anticipate.','Primero se practica con un kite de entrenamiento chico, en tierra.'],
+ demo:kiteDemo('ochos'),kind:'kite'},
+{id:'senales',cap:6,title:'Señales con las manos',desc:'Entenderse a la distancia.',
+ intro:'Con viento no se escucha. Estas señales se aprenden antes de remontar el kite por primera vez.',
+ steps:['<b>Pulgar arriba:</b> listo para despegar. La dan el piloto y el ayudante.','<b>Palma en alto:</b> esperá, no sueltes el kite.','<b>Mano que toca la cabeza:</b> «¿me bajás el kite?» o «te lo bajo».','<b>Manos en punta hacia arriba:</b> llevá el kite a las 12 y pará.','<b>Las dos manos empujan desde la cintura hacia afuera:</b> soltá el sistema de seguridad.','<b>Brazos cruzados sobre la cabeza:</b> pedido urgente de ayuda.'],
+ tips:['Nadie suelta un kite sin pulgar arriba de los dos.','Si no estás seguro de lo que viste, no hagas nada y pedí que repitan.'],
+ demo:{type:'draw',world:[400,250],plain:true,draw(c,t,step){const i=Math.floor(t/2.6)%6;FIG.senal(['ok','espera','bajar','doce','soltar','sos'][i])(c);step(i);}},kind:'quiz',
+ quiz:[
+ {fig:FIG.senal('ok'),q:'Sos el ayudante y sostenés el kite. El piloto hace esto. ¿Qué significa?',opts:O('Listo para despegar','Esperá','Quiero bajar'),ans:'0',exp:'<b>Pulgar arriba:</b> está listo. Revisá las bridas y contestá igual antes de soltar.'},
+ {fig:FIG.senal('bajar'),q:'Alguien en el agua te mira y hace este gesto.',opts:O('Le duele la cabeza','Pide ayuda urgente','Pide que le bajes el kite'),ans:'2',exp:'Tocarse la cabeza es <b>«¿me bajás el kite?»</b>. El mismo gesto sirve para contestar que sí.'},
+ {fig:FIG.senal('espera'),q:'Estás por soltar el kite y el piloto levanta la palma.',opts:O('Lo suelto','Espero'),ans:'1',exp:'<b>Palma en alto:</b> no está listo. No sueltes.'},
+ {fig:FIG.senal('sos'),q:'¿Qué pide esta persona?',opts:O('Ayuda urgente','Que vayas más rápido','Que le bajes el kite'),ans:'0',exp:'Brazos cruzados sobre la cabeza: <b>necesita ayuda ya</b>. Avisá al rescate.'},
+ {fig:FIG.senal('soltar'),q:'Tu instructor empuja las dos manos desde la cintura hacia afuera.',opts:O('Alejate de mí','Soltá el sistema de seguridad','Vení'),ans:'1',exp:'Te pide que <b>actives la suelta de seguridad</b>. Hacelo enseguida y preguntá después.'},
+ {fig:FIG.senal('doce'),q:'¿Y este gesto?',opts:O('Kite a las 12 y pará','Saltá','Andá más lejos'),ans:'0',exp:'Manos en punta: <b>kite a las 12</b> y detenete.'}]},
+{id:'lanzar',cap:6,title:'Remontar el kite',desc:'El despegue seguro, paso a paso.',
+ intro:'Un buen despegue es lento y aburrido. Se hace siempre igual y siempre con un ayudante que sepa.',
+ steps:['Revisá kite, líneas y barra, y <b>probá la suelta de seguridad</b>.','Enganchate el <b>leash</b> de seguridad apenas agarrás la barra.','Caminá hasta la posición de despegue, <b>con el kite sin potencia</b>.','Con el ayudante sosteniendo el kite, da unos pasos atrás para <b>tensar las líneas</b>.','Cuando la tela deja de flamear, el ayudante <b>revisa las bridas</b>.','<b>Pulgar arriba</b> de los dos.','El ayudante suelta y vos subís el kite <b>despacio por el borde</b> hasta las 12.','Agarrá la tabla y <b>andá al agua</b> sin demorarte en la playa.'],
+ tips:['Si la tela flamea o hay una línea floja, estás mal ubicado: no lo sueltes todavía.','Nunca tires de la barra al despegar.','Para bajarlo: señal al ayudante, kite despacio por el borde hasta casi el suelo, y después se asegura con arena o una tabla.'],
+ orden:{q:'El kite ya está inflado y con las líneas conectadas. <b>Tocá los pasos en orden</b> para remontarlo.',ok:'¡Kite a las 12!'},kind:'order'},
+
+{id:'drag',cap:7,title:'Arrastre con el cuerpo',desc:'Avanzá por el agua sin tabla.',
+ intro:'Antes de usar la tabla se aprende a avanzar con el cuerpo en el agua. Así se domina la potencia y la dirección, y es la forma de ir a buscar una tabla perdida.',
+ steps:['Empezá con el kite a las <b>12</b>.','Elegí hacia dónde querés ir.','<b>Zambullí</b> el kite hacia ese lado.','Usá <b>solo esa mitad</b> de la ventana: si vas a la derecha, el kite trabaja a la derecha.','Subilo y bajalo en una <b>onda</b> continua.','Para parar, llevalo despacio a las <b>12</b>.'],
+ tips:['El cuerpo estirado, con las piernas atrás, frena menos.','Para recuperar la tabla: kite quieto en el borde, una mano en la barra y el otro brazo apuntando hacia donde vas.'],
+ demo:kiteDemo('drag'),kind:'kite'},
+{id:'tabla',cap:7,title:'Salir con la tabla',desc:'La primera vez de pie.',
+ intro:'La salida junta todo lo anterior: kite quieto, una zambullida decidida y después la onda que te mantiene en movimiento.',
+ steps:['Sentado en el agua, sostené el kite a las <b>12</b> y calzate la tabla.','Llevá el kite apenas <b>al lado contrario</b> de tu dirección.','<b>Zambullilo</b> con decisión hacia donde vas.','Mantené el peso bajo, sentí el tirón y levantate con la tabla apuntando hacia el kite.','Seguí con la onda y de a poco clavá los talones para cruzar el viento.','Para terminar, kite despacio a las <b>12</b> y te sentás.'],
+ tips:['Si te falta potencia, zambullí más. Si salís volando hacia adelante, zambullí menos.','Al empezar es mejor quedarse corto que pasarse.','Pie izquierdo adelante es «regular», pie derecho adelante es «goofy».'],
+ demo:kiteDemo('tabla'),kind:'kite'},
+{id:'autorescate',cap:7,title:'Seguridad y autorrescate',desc:'Cortar la potencia y volver solo.',
+ intro:'Todo navegante tiene que poder apagar el kite en un segundo y volver a la costa sin ayuda. Se practica antes de necesitarlo.',
+ steps:['<b>Activá la suelta rápida:</b> el kite queda sin potencia, tomado de la línea de seguridad.','<b>Acercá la barra</b> tirando de la línea de seguridad, sin enroscártela en la mano.','Asegurá esa línea con un medio cote y <b>enrollá todas las líneas</b> en la barra.','Seguí enrollando hasta <b>llegar al kite</b>.','<b>Dalo vuelta</b> con ayuda del viento y ponelo mirando hacia donde vas.','Agarrate de la punta de abajo, tirá de la de arriba y <b>usalo como vela</b> para volver.'],
+ tips:['Para volver navegando, la costa tiene que estar a favor o de costado al viento.','Con viento de tierra o sin viento: enrollá el kite, usalo como flotador y esperá al bote.'],
+ key:'Tres niveles, en este orden: 1) soltar la barra. 2) Activar la suelta rápida. 3) Soltar también el leash, solo en una emergencia, porque perdés el kite.',
+ orden:{q:'El viento subió demasiado y no podés volver navegando. La costa está a favor del viento. <b>Tocá los pasos en orden.</b>',ok:'¡De vuelta en la costa!'},kind:'order'},
+{id:'reglaskite',cap:7,title:'Reglas de paso en kite',desc:'¿Quién se aparta, y dónde va el kite?',
+ intro:'Son las reglas de la vela con una dimensión más: además de la tabla, hay que manejar la altura del kite para que las líneas no se crucen.',
+ steps:['<b>Rumbos opuestos:</b> tiene paso el que lleva la mano derecha adelante (amurado a estribor). El otro baja el kite y deriva.','<b>Barlovento y sotavento:</b> el que está más cerca del viento sube el kite. El de sotavento lo baja.','<b>Alcance:</b> el que alcanza lleva el kite alto, pasa rápido y no molesta.','<b>En la orilla:</b> el que sale tiene paso sobre el que vuelve.','<b>Saltos y giros:</b> el que salta o hace girar el kite se aparta de los que no.','<b>Siempre</b> dejá lugar a quien está caído, varado o rescatando a alguien.'],
+ tips:['Mirá atrás y hacia abajo del viento antes de saltar o de cambiar de dirección.','Tener paso no te libera de evitar el choque.'],
+ demo:{type:'draw',world:[400,250],plain:true,draw(c,t,step){const i=Math.floor(t/3.4)%4,T=t%3.4;RK[i].fig(c,T);step(i);}},kind:'quiz'}
+);
+const RK=[
+ {fig:FIG.kites([{l:'A',x:70,y:120,h:90,s:45,dir:1},{l:'B',x:330,y:120,h:-90,s:45,dir:-1}]),opts:AB,q:'Vienen de frente con los kites a la misma altura. ¿Quién se aparta?',ans:'A',exp:'<b>A</b> recibe el viento por babor y lleva la mano izquierda adelante: baja el kite y deriva. <b>B</b>, amurado a estribor, mantiene el rumbo.'},
+ {fig:FIG.kites([{l:'A',x:80,y:58,h:90,s:42,dir:1,up:1},{l:'B',x:320,y:140,h:-90,s:42,dir:-1}]),opts:AB,q:'Van a cruzarse. A está más cerca del viento. ¿Quién tiene que <b>subir</b> el kite?',ans:'A',exp:'<b>A</b>, a barlovento, sube el kite. <b>B</b>, a sotavento, lo mantiene bajo, y las líneas no se tocan.'},
+ {fig:FIG.kites([{l:'A',x:170,y:120,h:90,s:18,dir:1},{l:'B',x:50,y:75,h:90,s:75,dir:1,up:1}]),opts:AB,q:'B viene más rápido y está por pasar a A. ¿Quién tiene que cuidar la maniobra?',ans:'B',exp:'El que <b>alcanza</b> se hace cargo: kite alto y pasada rápida.'},
+ {fig:FIG.kites([{l:'A',x:330,y:110,h:-90,s:42,dir:-1},{l:'B',x:96,y:110,h:90,s:26,dir:1}],{beach:1}),opts:AB,q:'A vuelve a la playa y B acaba de salir. ¿Quién se aparta?',ans:'A',exp:'<b>B</b> está saliendo y tiene paso, aunque venga amurado a babor, porque en la orilla hay obstáculos y viento sucio. <b>A</b> da otra vuelta y espera.'},
+ {fig:FIG.kites([{l:'A',x:70,y:90,h:90,s:42,dir:1},{l:'B',x:280,y:100,h:0,s:0,dir:1,still:1,down:1}]),opts:AB,q:'B se cayó y su kite está en el agua. ¿Quién se aparta?',ans:'A',exp:'<b>A</b>. Quien está caído, varado o rescatando no puede maniobrar. Pasá lejos y fijate si necesita ayuda.'},
+ {q:'Querés saltar y hay otro navegante cerca, a sotavento. ¿Qué hacés?',opts:O('Salto: él me ve','Espero a tener la zona libre'),ans:'1',exp:'El que salta se mantiene <b>apartado</b> del que no salta. Un salto te lleva varios metros hacia sotavento.'}];
+MODULES[MODULES.length-1].quiz=RK;
+for(const id in KNOTS)MODULES.find(m=>m.id===id).demo=knotDemo(id);
+GLOS.push(['Contra (kicker)','Cabo que tira de la botavara hacia abajo para controlar la forma de la mayor.'],['Cornamusa','Pieza con dos cuernos donde se asegura un cabo.'],['Driza','Cabo que sirve para izar una vela.'],['Firme / Punta','El firme es la parte fija de un cabo; la punta, el extremo libre con el que se hace el nudo.'],['Foque','Vela que va delante del mástil.'],['Obenque','Cable que sostiene el mástil hacia los costados.'],['Leash (kite)','Correa que une al navegante con la línea de seguridad del kite.'],['Suelta rápida (kite)','Mecanismo que desconecta la barra del arnés y deja al kite sin potencia.'],['Ventana de viento (kite)','Zona del aire donde el kite puede volar, siempre a sotavento del navegante.'],['Zambullir (kite)','Hacer bajar el kite hacia el interior de la ventana para que tire.']);
+
+/* ---------- Pantallas de práctica nuevas ---------- */
+const area=m=>m.cap>=6?'kite':'vela';
+const listOf=m=>MODULES.filter(x=>area(x)===area(m));
+const numOf=m=>listOf(m).indexOf(m)+1;
+const nextOf=m=>listOf(m)[numOf(m)];
+const homeOf=m=>area(m)==='kite'?'#/kite':'#/';
+function resultHTML(m,title,stars,lines){const nx=nextOf(m);return `<h3 class="cond">${title}</h3>${starsHTML(stars)}<ul>${lines.map(l=>`<li>${l}</li>`).join('')}</ul><button class="go cond" id="bAgain">↺ Reintentar</button><button class="go alt cond" id="bNext">${nx?'Siguiente: '+nx.title+' ▶':'Volver al inicio'}</button>`;}
+function wireResult(m,again){$('#bAgain').onclick=again;const nx=nextOf(m);$('#bNext').onclick=()=>location.hash=nx?'#/'+nx.id:homeOf(m);}
+function holdBtn(b,fn){b.addEventListener('pointerdown',e=>{e.preventDefault();fn(true);b.classList.add('on');});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{fn(false);b.classList.remove('on');}));b.addEventListener('contextmenu',e=>e.preventDefault());}
+
+function viewKite(m){
+  const p=KP[m.id];setHeader(numOf(m)+'. '+m.title,m.cap);
+  view.innerHTML=`<div class="prac">${tabsHTML(m,1)}<div class="obj"><span class="n cond">Objetivo</span><div id="objT"></div></div>
+   <div class="stage"><canvas id="cv"></canvas><div class="toast" id="toast"></div><div class="cover" id="cover"></div></div>
+   <div class="hud"><div class="chip" id="cK"></div><div class="chip">Potencia <i class="bar"><b id="cP"></b></i></div><div class="chip" id="cC"></div></div>
+   <div class="coach ok" id="coach"></div>
+   <div class="ctl"><div class="grp" style="flex:2"><div class="gl">BARRA · girar el kite</div><div class="row"><button data-k="L">◀<small>izquierda</small></button><button data-k="R">▶<small>derecha</small></button></div></div><div class="grp"><div class="gl">POTENCIA</div><div class="row"><button data-k="O">Alejar<small>la barra</small></button></div></div></div>
+   <div class="keys">Teclado: ← → girar el kite · ↓ alejar la barra · R reiniciar</div></div>`;
+  const cv=$('#cv'),cover=$('#cover'),vw=new View(cv,[400,372]),keys={};let s,started,raf,last=0,stop=false,hudT=9;
+  function reset(){s={k:new Kite(),t:0,crash:0,done:false,wait:0,u:0,dist:0};p.init(s);started=false;for(const k in keys)keys[k]=false;cover.style.display='flex';
+    cover.innerHTML=`<div class="card"><h3 class="cond">${m.title}</h3><p>${p.objective(s).replace(/<\/?span>/g,'')}</p><p style="color:#5b6272;font-size:13px">Estás de espaldas al viento. Los botones giran la proa del kite, el borde blanco.</p><button class="go cond" id="bStart">▶ Empezar</button></div>`;$('#bStart').onclick=start;hudT=9;}
+  const start=()=>{started=true;cover.style.display='none';};
+  const press=(k,on)=>{if(on&&!started&&!s.done)start();keys[k]=on;};
+  view.querySelectorAll('.ctl button').forEach(b=>holdBtn(b,on=>press(b.dataset.k,on)));
+  const KM={ArrowLeft:'L',ArrowRight:'R',ArrowDown:'O',KeyA:'L',KeyD:'R'};
+  const kd=e=>{if(e.code==='KeyR')return reset();const k=KM[e.code];if(!k)return;e.preventDefault();if(!e.repeat)press(k,true);},ku=e=>{const k=KM[e.code];if(k)keys[k]=false;};
+  window.addEventListener('keydown',kd);window.addEventListener('keyup',ku);
+  function frame(ts){if(stop)return;const dt=Math.min(.05,(ts-last)/1000||0);last=ts;NOW=ts/1000;const k=s.k;
+    for(let q=0,Z=window.__speed||1;q<Z&&started&&!s.done;q++){if(window.__bot)window.__bot(s,p,keys);s.t+=dt;
+      if(s.wait>0){s.wait-=dt;s.u*=1-dt;if(s.wait<=0){k.reset();toast('Kite otra vez a las 12');}}
+      else{k.step(dt,(keys.R?1:0)-(keys.L?1:0),keys.O);if(k.down){s.crash++;s.wait=1.8;if(p.onCrash)p.onCrash(s);s.mode=null;toast('El kite cayó al agua. Relanzando…');}
+        else{const r=p.update(s,dt);if(r){s.done=true;window.__last=r;store.set(m.id,r.stars);cover.style.display='flex';cover.innerHTML='<div class="card">'+resultHTML(m,r.title,r.stars,r.lines)+'</div>';wireResult(m,reset);}}}}
+    const c=vw.begin(null,'plain');drawWindow(c,{labels:m.id==='ventana'});
+    if(p.water)for(let i=0;i<14;i++){const x=((i*57-s.dist*22)%800+800)%800-200;line(c,[[x,330+i%4*11],[x+18,330+i%4*11]],'rgba(255,255,255,.85)',2);}
+    if(p.goal){const x=WC[0]+(p.goal-s.dist)*22;if(x<700)drawMark(c,{x,y:WC[1]+26},'','');}
+    if(p.extra&&!s.done)p.extra(c,s);
+    drawPilot(c,p.water?(s.mode||'water'):'stand',s.mode==='board'?-Math.min(18,s.u*3):0);drawKiteLines(c,k,null,p.water?(s.mode||'water'):'stand');
+    drawViento(c);
+    hudT+=dt;if(hudT>.12&&!s.done){hudT=0;$('#objT').innerHTML=p.objective(s);$('#cK').textContent='Kite a las '+reloj(k.th);$('#cP').style.width=Math.round(k.pw*100)+'%';$('#cP').style.background=k.pw>.7?'#e2001a':k.pw>.3?'#e09a00':'#1c9a3c';$('#cC').textContent='Caídas: '+s.crash;
+      const low=k.y<48&&Math.abs(k.h)>70,ce=$('#coach');ce.className='coach '+(s.wait>0||low?'warn':'ok');ce.textContent=s.wait>0?'Kite en el agua. En la vida real: esperá a que se llene, tomá la línea del lado contrario y llevalo al borde.':low?'¡Muy bajo! Girá la proa hacia arriba.':p.hint(s);}
+    raf=requestAnimationFrame(frame);}
+  reset();raf=requestAnimationFrame(frame);
+  cleanup=()=>{stop=true;cancelAnimationFrame(raf);window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);};
+}
+
+function viewKnot(m){
+  const K=buildKnot(KNOTS[m.id]);setHeader(numOf(m)+'. '+m.title,m.cap);let n,gi,err,ask,raf,stop=false,drag=false,go=false,last=0,done;
+  view.innerHTML=`<div class="prac">${tabsHTML(m,1)}<div class="obj"><span class="n cond">Objetivo</span><div>Arrastrá la <b>punta negra</b> del cabo por el camino. En cada cruce, decidí si pasa por delante o por detrás.</div></div>
+   <div class="stage knot"><canvas id="cv"></canvas><div class="toast" id="toast"></div><div class="cover" id="cover" style="display:none"></div></div>
+   <div class="coach ok" id="coach"></div><div class="ctl" id="kc"></div></div>`;
+  const cv=$('#cv'),vw=new View(cv,[400,300]),N=K.S.length-1,cover=$('#cover');
+  function ctl(){$('#kc').innerHTML=ask?`<div class="grp"><div class="row"><button data-a="d">Por delante</button><button data-a="a">Por detrás</button></div></div>`:`<div class="grp"><div class="row"><button id="bGoK">Avanzar la punta ▶<small>mantené apretado, o arrastrá en el dibujo</small></button></div></div>`;
+    const ce=$('#coach');ce.className='coach '+(ask?'tip':'ok');ce.innerHTML=ask?K.gates[gi].q+' ¿Por delante o por detrás?':'Seguí la línea de puntos.';
+    if(ask)$('#kc').querySelectorAll('button').forEach(b=>b.onclick=()=>{const g=K.gates[gi];if(b.dataset.a===g.ans){gi++;ask=false;go=false;toast('¡Eso es!');ctl();}else{err++;b.classList.add('bad');b.disabled=true;ce.className='coach warn';ce.textContent='Así no traba. Probá '+(g.ans==='a'?'por detrás.':'por delante.');}});
+    else holdBtn($('#bGoK'),on=>go=on);}
+  function reset(){n=KN*1.5;gi=0;err=0;ask=false;done=false;go=false;drag=false;cover.style.display='none';ctl();}
+  const lim=()=>gi<K.gates.length?K.gates[gi].k*KN:N;
+  function adv(d){if(ask||done)return;n=Math.min(n+d,lim());if(n>=lim()){if(gi<K.gates.length){ask=true;drag=false;ctl();}else{done=true;const st=err===0?3:err===1?2:1;store.set(m.id,st);setTimeout(()=>{if(stop||!done)return;cover.style.display='flex';cover.innerHTML='<div class="card">'+resultHTML(m,'¡Nudo terminado!',st,['Cruces equivocados: '+err,'Ahora hacelo con un cabo de verdad.'])+'</div>';wireResult(m,reset);},1300);}}}
+  const pos=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left-r.width/2)/vw.s+200,y:(e.clientY-r.top-r.height/2)/vw.s+150};};
+  cv.addEventListener('pointerdown',e=>{const p=pos(e);if(dist(p,K.S[Math.floor(n)])<42){drag=true;cv.setPointerCapture(e.pointerId);}});
+  cv.addEventListener('pointermove',e=>{if(!drag||ask)return;const p=pos(e);let b=0,bd=dist(p,K.S[Math.floor(n)]);for(let i=1;i<=16;i++){const q=K.S[Math.min(N,Math.floor(n)+i)],d=dist(p,q);if(d<bd){bd=d;b=i;}}if(b&&bd<40)adv(b);});
+  ['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,()=>drag=false));
+  function frame(ts){if(stop)return;const dt=Math.min(.05,(ts-last)/1000||0);last=ts;NOW=ts/1000;if(go)adv(dt*30);
+    const c=vw.begin(null,'plain');const e=drawRope(c,K,n,true);if(!done&&!ask){c.strokeStyle='rgba(226,0,26,'+(.5+.4*Math.sin(NOW*5))+')';c.lineWidth=2.5;c.beginPath();c.arc(e.x,e.y,17,0,7);c.stroke();}
+    raf=requestAnimationFrame(frame);}
+  reset();raf=requestAnimationFrame(frame);cleanup=()=>{stop=true;cancelAnimationFrame(raf);};
+}
+
+function viewParts(m){
+  setHeader(numOf(m)+'. '+m.title,m.cap);let Q,i,err,miss,hl,raf,stop=false,busy;
+  view.innerHTML=`<div class="prac">${tabsHTML(m,1)}<div class="obj"><span class="n cond">Tocá</span><div id="objT"></div></div><div class="stage knot"><canvas id="cv" style="cursor:pointer"></canvas><div class="toast" id="toast"></div><div class="cover" id="cover" style="display:none"></div></div><div class="coach ok" id="coach"></div></div>`;
+  const cv=$('#cv'),vw=new View(cv,[400,400]),cover=$('#cover');
+  const say=(k,t)=>{const e=$('#coach');e.className='coach '+k;e.innerHTML=t;};
+  function show(){hl=[];busy=false;miss=0;$('#objT').innerHTML=`<b style="font-size:18px">${PARTS[Q[i]].n}</b> <span style="color:#5b6272">(${i+1}/${Q.length})</span>`;}
+  function reset(){Q=PARTS.map((_,k)=>k);for(let k=Q.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[Q[k],Q[j]]=[Q[j],Q[k]];}i=0;err=0;cover.style.display='none';say('ok','Tocá la parte en el dibujo.');show();}
+  cv.addEventListener('pointerdown',e=>{if(busy)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/vw.s+200,y=(e.clientY-r.top-r.height/2)/vw.s+200;
+    const D=PARTS.map(q=>partDist(q,x,y)),mn=Math.min(...D);if(mn>26)return;const t=Q[i];
+    if(D[t]<=Math.max(mn+3,13)){hl=[{i:t,col:'#1c9a3c'}];say('ok','<span><b>¡Bien!</b> '+PARTS[t].d+'</span>');busy=true;setTimeout(()=>{if(stop)return;i++;if(i<Q.length)show();else{const st=err===0?3:err<=3?2:1;store.set(m.id,st);cover.style.display='flex';cover.innerHTML='<div class="card">'+resultHTML(m,'¡Conocés el barco!',st,['Partes: '+Q.length,'Errores: '+err])+'</div>';wireResult(m,reset);}},1300);}
+    else{const w=D.indexOf(mn);err++;miss++;hl=[{i:w,col:'#e2001a'}];if(miss>1)hl.push({i:t,col:'#1c9a3c'});say('warn','<span>Eso es <b>'+PARTS[w].n.toLowerCase()+'</b>. '+(miss>1?'La que buscás está en verde.':PARTS[t].d)+'</span>');}});
+  function frame(ts){if(stop)return;NOW=ts/1000;drawDinghy(vw.begin(null,'plain'),hl);raf=requestAnimationFrame(frame);}
+  reset();raf=requestAnimationFrame(frame);cleanup=()=>{stop=true;cancelAnimationFrame(raf);};
+}
+
+route();
+</script>
+</body>
+</html>
